@@ -1,0 +1,6 @@
+# Optional local check: `pip install pre-commit && pre-commit install` stops a secret before it is committed.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
