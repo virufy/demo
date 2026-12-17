@@ -1,5 +1,12 @@
 # Virufy PWA
 
+## Quick start (dev container)
+
+1. Open the repo in GitHub Codespaces, or in VS Code with the Dev Containers extension ("Reopen in Container").
+2. Dependencies install automatically (Node 16, as in CI).
+3. No secrets are needed for this step; if you add any, keep them in a local `.env` (never committed).
+4. Run: `npm start` (opens on forwarded port 3000)
+
 ## Translations
 
 Translations files are located in `src/locales` folder.
