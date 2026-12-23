@@ -105,6 +105,7 @@ const MicRecorder = ({
     const { detail } = e;
     const { recording } = detail;
     const blob = await fetch(recording.blobUrl).then(r => r.blob());
+    URL.revokeObjectURL(recording.blobUrl);
     const fileName = `Filename.${baseConfig.manualEncoderId}`;
 
     const file = FileHelper.blobToFile(blob, fileName);

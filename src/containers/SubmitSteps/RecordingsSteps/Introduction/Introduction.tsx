@@ -66,12 +66,14 @@ const Introduction = ({
 
 
   const handleNext = React.useCallback(
-    values => {
+    () => {
       if (nextStep) {
+        // The recording is dropped here. The store is saved to localStorage, so nothing about it goes in;
+        // this also clears what earlier versions left there.
         actions.updateAction({
           [metadata?.currentLogic]: {
-            recordingFile: values.recordingFile,
-            uploadedFile: null,
+            recordingFile: undefined,
+            uploadedFile: undefined,
           },
         });
         history.push(nextStep, { from: 'step-record' });
