@@ -5,7 +5,13 @@ import React from 'react';
 import Timer from 'react-compound-timer';
 import { useTranslation } from 'react-i18next';
 
+// Components
+import MicHelp, { MicFailure } from 'components/MicHelp';
+
 // Utils
+import {
+  askForMic, explainMicError, isAfterReload, needsReloadToAskAgain, reloadAtRecording,
+} from 'helper/micAccess';
 import RecorderService from 'helper/audio/RecorderService';
 import FileHelper from 'helper/fileHelper';
 // eslint-disable-next-line
@@ -44,6 +50,9 @@ const baseConfig = {
   processorBufferSize: 2048, // 4096 flac / 2048 wav
 };
 
+// If the browser's question is still unanswered this long after Record was tapped, tell the visitor to look for it.
+const UNANSWERED_MS = 5000;
+
 export interface RecorderServiceType {
   config: {
     broadcastAudioProcessEvents: boolean; // default: false
@@ -59,7 +68,8 @@ export interface RecorderServiceType {
     sampleRate: number; // default: 44100
   };
   em: DocumentFragment;
-  startRecording: (timeslice?: number) => Promise<void>;
+  startRecording: (timeslice?: number) => Promise<boolean>;
+  cancelStart: () => void;
   stopRecording: () => void;
   cleanup: () => void;
 }
@@ -80,9 +90,14 @@ const MicRecorder = ({
   const timerRef = React.useRef<any>();
   const timeout = React.useRef<NodeJS.Timeout>();
   const target = React.useRef<HTMLButtonElement>();
+  const recordButton = React.useRef<HTMLButtonElement>(null);
+  const permissionStream = React.useRef<MediaStream>();
+  const micRequest = React.useRef<object | null>(null); // only the newest request may change the screen
+  const unanswered = React.useRef<NodeJS.Timeout>();
+  const starting = React.useRef<boolean>(false);
 
   // States
-  const [micAllowed, setMicAllowed] = React.useState<boolean>(true);
+  const [failure, setFailure] = React.useState<MicFailure | null>(null);
   const [recordingInProgress, setRecordingInProgress] = React.useState<boolean>();
   const [showReleaseText, setShowReleaseText] = React.useState<boolean>(false);
   const [longPressTriggered, setLongPressTriggered] = React.useState<boolean>(false);
@@ -114,36 +129,68 @@ const MicRecorder = ({
     onNewRecord(file, humanReadableSize);
   }, [onNewRecord]);
 
+  // Marks a new microphone request. Returns a check that is true while no newer request was made and the page is open.
+  const newMicRequest = React.useCallback(() => {
+    if (unanswered.current) clearTimeout(unanswered.current);
+    const started = Date.now();
+    const request = {};
+    micRequest.current = request;
+    return { isCurrent: () => micRequest.current === request, waited: () => Date.now() - started };
+  }, []);
+
+  const showWhenUnanswered = React.useCallback((isCurrent: () => boolean) => {
+    unanswered.current = setTimeout(() => {
+      if (isCurrent()) setFailure({ kind: 'waiting', stillFailing: false });
+    }, UNANSWERED_MS);
+  }, []);
+
+  // This stream only checks microphone permission. It stays open while the recorder is on screen, so browsers
+  // do not ask again, and is closed when the visitor leaves the page.
+  const checkMic = React.useCallback((isRetry: boolean) => {
+    const { isCurrent, waited } = newMicRequest();
+    if (isRetry) showWhenUnanswered(isCurrent);
+
+    return askForMic({ audio: { echoCancellation: recordingService.current?.config.enableEchoCancellation } })
+      .then(stream => {
+        if (!isCurrent()) { // a newer request replaced this one, or the visitor has left the page
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        permissionStream.current = stream;
+        if (unanswered.current) clearTimeout(unanswered.current);
+        setFailure(null);
+        if (isRetry) recordButton.current?.focus();
+      })
+      .catch(async error => {
+        const waitedMs = waited();
+        const kind = await explainMicError(error, waitedMs);
+        if (!isCurrent()) return;
+        if (unanswered.current) clearTimeout(unanswered.current);
+        if (isRetry && needsReloadToAskAgain(kind, waitedMs)) {
+          reloadAtRecording();
+          return;
+        }
+        setFailure({ kind, stillFailing: isRetry || isAfterReload });
+      });
+  }, [newMicRequest, showWhenUnanswered]);
+
+  const handleInterrupted = React.useCallback(() => {
+    setRecordingInProgress(false);
+    timerRef.current?.stop();
+    timerRef.current?.setTime(0);
+    setFailure({ kind: 'stopped', stillFailing: false });
+  }, []);
+
   // Effects
   React.useEffect(() => {
     recordingService.current = new RecorderService({
       ...baseConfig,
       onRecording: onNewRecording,
       onAudioProcesss: onAudioProcess,
+      onInterrupted: handleInterrupted,
     }) as RecorderServiceType;
 
-    const userMediaConstraints = {
-      audio: {
-        echoCancellation: recordingService.current.config.enableEchoCancellation,
-      },
-    };
-    // This stream only checks microphone permission. It stays open while the recorder is on screen, so browsers
-    // do not ask again, and is closed when the visitor leaves the page.
-    let unmounted = false;
-    let permissionStream: MediaStream | undefined;
-    const closePermissionStream = () => permissionStream?.getTracks().forEach(track => track.stop());
-    navigator.mediaDevices.getUserMedia(userMediaConstraints)
-      .then(stream => {
-        permissionStream = stream;
-        if (unmounted) {
-          closePermissionStream();
-          return;
-        }
-        setMicAllowed(true);
-      })
-      .catch(() => {
-        setMicAllowed(false);
-      });
+    checkMic(false);
 
     // Always start with timer reset to 0 for a fresh recording UI,
     // regardless of any previously saved recording file.
@@ -152,8 +199,9 @@ const MicRecorder = ({
     }
 
     return () => {
-      unmounted = true;
-      closePermissionStream();
+      micRequest.current = null;
+      if (unanswered.current) clearTimeout(unanswered.current);
+      permissionStream.current?.getTracks().forEach(track => track.stop());
       if (recordingService.current) {
         recordingService.current.cleanup();
         recordingService.current.stopRecording(); // no effect unless a recording is still running
@@ -162,13 +210,35 @@ const MicRecorder = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // While the message is shown, the microphone is off.
+  React.useEffect(() => {
+    if (failure) {
+      permissionStream.current?.getTracks().forEach(track => track.stop());
+      permissionStream.current = undefined;
+    }
+  }, [failure]);
+
   // Handlers
+  const handleRetry = React.useCallback(() => {
+    recordingService.current?.cancelStart();
+    starting.current = false;
+    checkMic(true);
+  }, [checkMic]);
+
   const handleStartRecording = React.useCallback(() => {
-    if (recordingService.current) {
+    if (recordingService.current && !starting.current) {
       audioSamples.current = 0;
+      starting.current = true;
+      // The check made when the page opened may still be waiting for the same answer. This request replaces it.
+      const { isCurrent, waited } = newMicRequest();
+      showWhenUnanswered(isCurrent);
       recordingService.current
         .startRecording()
-        .then(() => {
+        .then(started => {
+          if (!started || !isCurrent()) return;
+          starting.current = false;
+          if (unanswered.current) clearTimeout(unanswered.current);
+          setFailure(null);
           setRecordingInProgress(true);
           if (timerRef.current) {
             timerRef.current.reset();
@@ -176,9 +246,15 @@ const MicRecorder = ({
             timerRef.current.start();
           }
         })
-        .catch((error: any) => console.error('ERROR', error));
+        .catch(async error => {
+          const kind = await explainMicError(error, waited());
+          if (!isCurrent()) return;
+          starting.current = false;
+          if (unanswered.current) clearTimeout(unanswered.current);
+          setFailure({ kind, stillFailing: false });
+        });
     }
-  }, []);
+  }, [newMicRequest, showWhenUnanswered]);
 
   const handleStopRecording = React.useCallback(() => {
     if (recordingService.current) {
@@ -227,71 +303,75 @@ const MicRecorder = ({
   [longPressTriggered]);
 
   return (
-    <MicRecorderContainer className={className}>
-      <MicRecorderTimerReleaseTextContainer>
-        <MicRecorderTextP
-          show={showReleaseText}
-        >
-          {recordingInProgress ? t('recordingsIntroduction:releaseButtonStop') : t('recordingsIntroduction:releaseButtonStart')}
-        </MicRecorderTextP>
-      </MicRecorderTimerReleaseTextContainer>
-      <MicRecorderTimerContainer>
-        <Timer
-          ref={timerRef}
-          startImmediately={false}
-          checkpoints={[
-            {
-              time: maxTimeInSeconds * 1000,
-              callback: handleStopRecording,
-            },
-          ]}
-        >
-          <Timer.Minutes />
-          :
-          <Timer.Seconds formatValue={handleFormatValue} />
-        </Timer>
-      </MicRecorderTimerContainer>
-      <MicButtonsContainer>
-        <MicButtonWithText>
-          <MicRecorderButton
-            type="button"
-            aria-label={t('recordingsIntroduction:recordCough.record')}
-            disabled={!micAllowed || recordingInProgress}
-            onClick={handleStartRecording}
-            onMouseDown={handleStartLongPress}
-            onMouseUp={handleEndLongPress}
-            onTouchStart={handleStartLongPress}
-            onTouchEnd={handleEndLongPress}
-            onMouseLeave={handleEndLongPress}
+    <>
+      {failure && <MicHelp failure={failure} onRetry={handleRetry} />}
+      <MicRecorderContainer className={className} hidden={Boolean(failure)}>
+        <MicRecorderTimerReleaseTextContainer>
+          <MicRecorderTextP
+            show={showReleaseText}
           >
-            <MicRecorderStartImage
-              src={StartSVG}
-              alt=""
-            />
-          </MicRecorderButton>
-          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.record')}</MicNote>
-        </MicButtonWithText>
-        <MicButtonWithText>
-          <MicRecorderButton
-            type="button"
-            aria-label={t('recordingsIntroduction:recordCough.stop')}
-            disabled={!micAllowed || !recordingInProgress}
-            onClick={handleStopRecording}
-            onMouseDown={handleStartLongPress}
-            onMouseUp={handleEndLongPress}
-            onTouchStart={handleStartLongPress}
-            onTouchEnd={handleEndLongPress}
-            onMouseLeave={handleEndLongPress}
+            {recordingInProgress ? t('recordingsIntroduction:releaseButtonStop') : t('recordingsIntroduction:releaseButtonStart')}
+          </MicRecorderTextP>
+        </MicRecorderTimerReleaseTextContainer>
+        <MicRecorderTimerContainer>
+          <Timer
+            ref={timerRef}
+            startImmediately={false}
+            checkpoints={[
+              {
+                time: maxTimeInSeconds * 1000,
+                callback: handleStopRecording,
+              },
+            ]}
           >
-            <MicRecorderStopImage
-              src={StopSVG}
-              alt=""
-            />
-          </MicRecorderButton>
-          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
-        </MicButtonWithText>
-      </MicButtonsContainer>
-    </MicRecorderContainer>
+            <Timer.Minutes />
+            :
+            <Timer.Seconds formatValue={handleFormatValue} />
+          </Timer>
+        </MicRecorderTimerContainer>
+        <MicButtonsContainer>
+          <MicButtonWithText>
+            <MicRecorderButton
+              ref={recordButton}
+              type="button"
+              aria-label={t('recordingsIntroduction:recordCough.record')}
+              disabled={recordingInProgress}
+              onClick={handleStartRecording}
+              onMouseDown={handleStartLongPress}
+              onMouseUp={handleEndLongPress}
+              onTouchStart={handleStartLongPress}
+              onTouchEnd={handleEndLongPress}
+              onMouseLeave={handleEndLongPress}
+            >
+              <MicRecorderStartImage
+                src={StartSVG}
+                alt=""
+              />
+            </MicRecorderButton>
+            <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.record')}</MicNote>
+          </MicButtonWithText>
+          <MicButtonWithText>
+            <MicRecorderButton
+              type="button"
+              aria-label={t('recordingsIntroduction:recordCough.stop')}
+              disabled={!recordingInProgress}
+              onClick={handleStopRecording}
+              onMouseDown={handleStartLongPress}
+              onMouseUp={handleEndLongPress}
+              onTouchStart={handleStartLongPress}
+              onTouchEnd={handleEndLongPress}
+              onMouseLeave={handleEndLongPress}
+            >
+              <MicRecorderStopImage
+                src={StopSVG}
+                alt=""
+              />
+            </MicRecorderButton>
+            <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
+          </MicButtonWithText>
+        </MicButtonsContainer>
+      </MicRecorderContainer>
+    </>
   );
 };
 

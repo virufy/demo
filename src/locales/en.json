@@ -31,9 +31,54 @@
       "stop": "Stop",
       "demoNote": "This is a demo. Your recording never leaves this device. It is not analyzed or saved."
     },
-    "retryButton": "Retry",
+    "retryButton": "Try again",
     "releaseButtonStart": "Release to start recording",
     "releaseButtonStop": "Release to stop recording"
+  },
+  "micHelp": {
+    "blocked": {
+      "title": "Please allow microphone access",
+      "text": "Your browser is blocking the microphone. To turn it on:"
+    },
+    "ask": {
+      "title": "Please allow microphone access",
+      "text": "The demo needs the microphone to record your cough. Tap “{{button}}”. When your browser asks, choose “Allow”."
+    },
+    "waiting": {
+      "title": "Please allow microphone access",
+      "text": "Your browser is asking to use the microphone. Choose “Allow”. If you do not see the question, tap “{{button}}”."
+    },
+    "none": {
+      "title": "No microphone found",
+      "text": "Connect a microphone, or open this demo on a phone. Then tap “{{button}}”."
+    },
+    "busy": {
+      "title": "The microphone is not working",
+      "text": "Another app may be using it. Close other apps that use the microphone, such as a video calling app. Then tap “{{button}}”."
+    },
+    "page": {
+      "title": "Please open the demo in your browser",
+      "text": "The microphone cannot be used here. Open this address in Safari or Chrome:"
+    },
+    "stopped": {
+      "title": "The recording stopped",
+      "text": "The microphone was turned off or disconnected. Tap “{{button}}”, then record again."
+    },
+    "steps": {
+      "iphone1": "Tap the icon at the left of the address bar, then “Website Settings” or the “…” button.",
+      "iphone2": "Set Microphone to “Allow”.",
+      "iphoneApp1": "Open the Settings app, tap “Apps”, then choose this browser.",
+      "iphoneApp2": "Turn on Microphone.",
+      "android1": "Tap the icon at the left of the address bar, then “Permissions”.",
+      "android2": "Turn on Microphone.",
+      "desktop1": "Click the icon at the left of the address bar.",
+      "desktop2": "Allow the microphone, or remove the block.",
+      "mac1": "In the menu at the top of the screen, choose Safari, “Settings”, then “Websites”.",
+      "mac2": "Choose Microphone, then “Allow” for virufy.org.",
+      "last": "Come back here and tap “{{button}}”."
+    },
+    "still": "The microphone is still not working.",
+    "device": "Also check your device settings. This browser needs permission to use the microphone."
   },
   "recordingsRecord": {
     "next": "Continue",

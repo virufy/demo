@@ -9,6 +9,9 @@ import Header, { HeaderContextProvider } from 'components/Header';
 import FooterReportProblems from 'components/FooterReportProblems';
 import FooterInstallAsApp from 'components/FooterInstallAsApp';
 
+// Utils
+import { shouldOpenAtRecording } from 'helper/micAccess';
+
 // Styles
 import { AppContainer } from './style';
 
@@ -34,7 +37,7 @@ const App = () => (
           <Route path="/submit-steps">
             <AsyncLoad key="SubmitSteps" container="SubmitSteps" />
           </Route>
-          <Redirect exact from="/" to="/welcome" />
+          <Redirect exact from="/" to={shouldOpenAtRecording() ? '/submit-steps/step-record/cough' : '/welcome'} />
           <Route>
             <Message id="notFound" />
           </Route>

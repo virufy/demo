@@ -6,6 +6,10 @@ export const MicRecorderContainer = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+
+  &[hidden] {
+    display: none;
+  }
 `;
 
 export const MicButtonsContainer = styled.div`
