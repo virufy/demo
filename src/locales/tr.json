@@ -1,0 +1,53 @@
+{
+  "main": {
+    "title": "Öksürük kontrolü demosu",
+    "demoNote": "<strong>Bu bir demodur.</strong> Bir öksürük kontrolü uygulamasının nasıl görünebileceğini gösterir. Öksürük kaydınız analiz edilmez, saklanmaz ve gönderilmez. Örnek sonucu aşağıdan siz seçersiniz. Bu, tıbbi bir test değildir.",
+    "selectYourLanguage": "Dil",
+    "aboutUsTitle": "Virufy hakkında",
+    "virufyInfo": "<strong>Virufy</strong>, yapay zekânın öksürük sesinden solunum yolu hastalıklarının taranmasına nasıl yardımcı olabileceğini araştıran, <strong>501(c)(3) statüsünde kâr amacı gütmeyen bir kuruluştur</strong>. Amazon Web Services, Stanford Üniversitesi COVID-19 Response Innovation Lab ve One Young World dahil <strong>50 kuruluşla</strong> iş birliği yapıyoruz ve <strong>250 gönüllü ve çalışanla</strong> faaliyet gösteriyoruz. Stanford, MIT ve Harvard’dan profesörler ve mezunlar çalışmalarımızı destekliyor.",
+    "privacyPolicy": "Gizlilik Politikası",
+    "createdBy": "Hazırlayan",
+    "loading": "Yükleniyor...",
+    "notFound": "Sayfa bulunamadı",
+    "back": "Geri",
+    "close": "Kapat",
+    "addToHomeScreen": "Ana Ekrana Ekle"
+  },
+  "helpVirufy": {
+    "installApp": "Uygulama olarak yükle",
+    "nextButton": "Demoyu başlat"
+  },
+  "setResult": {
+    "selectResult": "Demo sonunda gösterilecek örnek sonucu seçin"
+  },
+  "recordingsIntroduction": {
+    "recordCough": {
+      "header": "Öksürüğünüzü kaydedin",
+      "title": "Talimatlar",
+      "intro1": "Diğer insanlardan en az <strong>6 metre</strong> uzakta <strong>sessiz bir yer</strong> bulun ve bez veya cerrahi maske takın. Kendinizi iyi hissetmiyorsanız lütfen oturun.",
+      "intro2": "Cihazınızı ağzınızdan <strong>30-60 cm</strong> uzakta tutun ve <strong>üzerini kapatmayın</strong>. Çok sert öksürmeyin.",
+      "text": "“Kaydı başlat” düğmesine dokunun ve telefonunuzun alt kısmına doğru <strong>3 kez öksürün</strong>; öksürükler arasında <strong>derin bir nefes</strong> alın. Ardından “Durdur” düğmesine dokunun.",
+      "record": "Kaydı başlat",
+      "stop": "Durdur",
+      "demoNote": "Bu bir demodur. Kaydınız bu cihazdan asla çıkmaz. Analiz edilmez ve saklanmaz."
+    },
+    "retryButton": "Yeniden dene",
+    "releaseButtonStart": "Kaydı başlatmak için parmağınızı kaldırın",
+    "releaseButtonStop": "Kaydı durdurmak için parmağınızı kaldırın"
+  },
+  "recordingsRecord": {
+    "next": "Devam",
+    "textCount": "Örnek sonucu görmek için Devam’a dokunun."
+  },
+  "predictionResult": {
+    "result": "Demo: örnek sonuç",
+    "likelyNegative": "Muhtemelen negatif",
+    "likelyPositive": "Muhtemelen pozitif",
+    "sampleNote": "<strong>Bu bir demodur, tıbbi bir test değildir.</strong> Öksürüğünüz analiz edilmedi. Bu yalnızca demonun başında seçilen örnek sonuçtur.",
+    "advice": "Kendinizi iyi hissetmiyorsanız lütfen bir doktora veya başka bir sağlık uzmanına danışın.",
+    "returnHome": "Başa dön"
+  },
+  "footerReportProblems": {
+    "message": "Bir sorun mu var? Bildirin"
+  }
+}

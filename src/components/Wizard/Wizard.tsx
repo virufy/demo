@@ -1,6 +1,7 @@
 import React from 'react';
 import loadable from '@loadable/component';
 import SlideRoutes from 'react-slide-routes';
+import { useTranslation } from 'react-i18next';
 import { Route, useRouteMatch, useLocation } from 'react-router-dom';
 import { StateMachineProvider } from 'little-state-machine';
 
@@ -22,8 +23,13 @@ interface AsyncLoadProps extends Partial<Wizard.StepProps> {
   container: string;
 }
 
+const Loading = () => {
+  const { t } = useTranslation();
+  return <div>{t('main:loading')}</div>;
+};
+
 const AsyncLoad = loadable(({ container }: AsyncLoadProps) => import(`containers/${container}`), {
-  fallback: <div>Loading ...</div>,
+  fallback: <Loading />,
   cacheKey: ({ container }: AsyncLoadProps) => container,
 });
 

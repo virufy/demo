@@ -1,98 +1,53 @@
 {
   "main": {
-    "title": "COVID-19 Détection de la toux",
-    "note": "<strong>À noter :</strong> Ce formulaire ne sert qu'à recueillir des données. Il ne permet pas de prédire votre statut COVID-19 ni de diagnostiquer une maladie, un trouble ou un autre état de santé. Virufy effectue des recherches et utilisera les informations que vous fournissez uniquement dans le cadre de ces recherches. Virufy ne se substitue pas à un médecin et vous rappelle qu'il est de votre responsabilité de demander l'avis de votre médecin.",
+    "title": "Démo d’analyse de la toux",
+    "demoNote": "<strong>Ceci est une démonstration.</strong> Elle montre à quoi pourrait ressembler une application d’analyse de la toux. L’enregistrement de votre toux n’est ni analysé, ni conservé, ni envoyé. Vous choisissez l’exemple de résultat ci-dessous. Ceci n’est pas un test médical.",
     "selectYourLanguage": "Langue",
-    "nextButton": "Suivant",
+    "aboutUsTitle": "À propos de Virufy",
+    "virufyInfo": "<strong>Virufy</strong> est une <strong>organisation à but non lucratif 501(c)(3)</strong> qui étudie comment l’IA pourrait aider à dépister des maladies respiratoires à partir du son de la toux. Nous travaillons avec <strong>50 organisations</strong>, dont Amazon Web Services, le COVID-19 Response Innovation Lab de l’université Stanford et One Young World, et nous nous appuyons sur <strong>250 bénévoles et collaborateurs</strong>. Des professeurs et anciens élèves de Stanford, du MIT et de Harvard soutiennent notre travail.",
+    "privacyPolicy": "Politique de confidentialité",
     "createdBy": "Créé par",
-    "provideAccessCode": "Code d'accès",
-    "enterAccessCode": "Entrer le code d'accès",
-    "aboutUsTitle": "À propos de nous",
-    "privacyPolicy": "En poursuivant, vous acceptez les conditions de notre <strong>Politique de confidentialité</strong>"
+    "loading": "Chargement...",
+    "notFound": "Page introuvable",
+    "back": "Retour",
+    "close": "Fermer",
+    "addToHomeScreen": "Ajouter à l’écran d’accueil"
   },
   "helpVirufy": {
-    "aboutParagraph": "<0><strong>Virufy</strong> est une organisation <strong>501(c)(3) à but non lucratif</strong> avec <strong>250 bénévoles/personnel</strong> et <strong>50 organisations partenaires</strong>, dont Amazon Web Services, Stanford COVID-19 Response Innovation Lab et One Young World. Nous avons développé une application mobile utilisant l'IA pour analyser la signature des toux enregistrées et <strong>déterminer leur similarité avec les toux positives au COVID</strong>. Virufy est soutenu par des professeurs et des anciens élèves de UW, Stanford, UC Berkeley, MIT, Harvard et CMU.</0> <1>En collectant des <strong>enregistrements de toux</strong> du monde entier, Virufy améliore la robustesse de son algorithme d'IA pour reconnaître le son unique du COVID.</1><2><strong>Vous avez le pouvoir</strong> d'aider des millions de personnes en <strong>contribuant avec votre toux</strong> à notre étude.</2>",
     "installApp": "Installer comme application",
-    "nextButton": "Consentement"
+    "nextButton": "Commencer la démo"
   },
-  "beforeStart": {
-    "title": "Avant de commencer...",
-    "subtitle": "<strong>Pour garantir votre sécurité, nous vous conseillons de :</strong>",
-    "advise_list": [
-      "Utiliser votre propre appareil et porter un masque si nécessaire.",
-      "Désinfecter votre appareil et les surfaces environnantes après l'enregistrement de votre toux/parole.",
-      "Si vous avez une condition sous-jacente augmentant votre risque en toussant, consultez votre professionnel de santé avant de participer.",
-      "Si vos symptômes s'aggravent, contactez votre service médical local."
-    ],
-    "startButton": "Commencer"
+  "setResult": {
+    "selectResult": "Choisissez l’exemple de résultat à afficher à la fin"
   },
   "recordingsIntroduction": {
     "recordCough": {
-      "header": "Enregistrer votre toux",
+      "header": "Enregistrez votre toux",
       "title": "Instructions",
-      "intro1": "Trouvez un <strong>environnement calme</strong> à au moins <strong>6 m</strong> des autres et portez un masque en tissu ou chirurgical. Si vous vous sentez malade, asseyez-vous.",
-      "intro2": "Tenez votre appareil à <strong>30-60 cm</strong> de votre bouche et <strong>n'obstruez pas</strong> le microphone. Ne toussez pas violemment ou trop fort.",
-      "text": "Appuyez sur le bouton d'enregistrement et <strong>toussez intentionnellement</strong> trois fois avec une <strong>respiration profonde</strong> entre chaque toux. Une fois terminé, appuyez sur le bouton d'arrêt.",
+      "intro1": "Trouvez un <strong>endroit calme</strong>, à au moins <strong>6 m</strong> des autres, et portez un masque chirurgical ou en tissu. Si vous vous sentez mal, asseyez-vous.",
+      "intro2": "Tenez votre appareil à <strong>30-60 cm</strong> de votre bouche et <strong>ne le couvrez pas</strong>. Ne toussez pas trop fort.",
+      "text": "Appuyez sur le bouton d’enregistrement et <strong>toussez 3 fois</strong> vers le bas de votre téléphone, en <strong>inspirant profondément</strong> entre chaque toux. Appuyez ensuite sur le bouton d’arrêt.",
       "record": "Enregistrer",
-      "stop": "Arrêter"
+      "stop": "Arrêter",
+      "demoNote": "Ceci est une démonstration. Votre enregistrement ne quitte jamais cet appareil. Il n’est ni analysé ni conservé."
     },
-    "next": "Suivant",
     "retryButton": "Réessayer",
-    "releaseButtonStart": "Relâcher pour commencer l'enregistrement",
-    "releaseButtonStop": "Relâcher pour arrêter l'enregistrement",
-    "shortRecording": "Veuillez enregistrer au moins 2 secondes"
+    "releaseButtonStart": "Relâchez pour commencer l’enregistrement",
+    "releaseButtonStop": "Relâchez pour arrêter l’enregistrement"
   },
   "recordingsRecord": {
-    "recordCough": {
-      "header": "Enregistrer votre toux"
-    },
     "next": "Continuer",
-    "delete": "Supprimer",
-    "textCount": "Cliquez sur continuer pour avancer.",
-    "upload": "Téléverser un fichier"
-  },
-  "recordingsRecordManual": {
-    "header": "Téléverser un fichier",
-    "addFile": "Ajouter votre fichier",
-    "constraint": "Ajouter jusqu'à 5 Mo",
-    "uploadFile" : "Téléverser le fichier",
-    "next": "Terminé",
-    "micError": "Micro inaccessible ? Téléversez un fichier audio.",
-    "micErrorDescription": "Veuillez téléverser un fichier audio ici.",
-    "fileDurationTooShort": "Veuillez téléverser un fichier d'au moins 3 secondes",
-    "fileSizeTooBig": "Veuillez téléverser un fichier de moins de 5 Mo",
-    "fileRequired": "Veuillez téléverser un fichier"
+    "textCount": "Appuyez sur Continuer pour voir l’exemple de résultat."
   },
   "predictionResult": {
-    "processingTitle": "Traitement en cours...",
-    "note": "Remarque importante :",
-    "result": "Résultats",
-    "screeningResultsTitle": "Résultats de dépistage de toutes les maladies",
-    "returnHome": "Retour à l’accueil",
-    "statusDetected": "Détecté",
-    "statusNotDetected": "Non détecté",
-    "statusInconclusive": "Non concluant",
-    "riskHigh": "Risque\nélevé",
-    "riskLow": "Risque\nfaible",
-    "riskUnknown": "Risque\ninconnu",
-    "cardTitle": "{{disease}}\n{{status}}",
-    "analysisSummary": "D’après l’analyse de votre toux, il y a {{percent}}% de probabilité de {{disease}}. Surveillez vos symptômes et consultez un professionnel de santé s’ils persistent ou s’aggravent.",
-    "disclaimerText": "Cette application ne prédit pas votre statut {{disease}} et ne diagnostique aucune maladie, trouble ou autre état de santé. Virufy effectue des recherches et utilisera uniquement les informations que vous fournissez dans ce cadre. Virufy ne remplace pas un médecin et vous rappelle qu’il est de votre responsabilité de demander un avis médical.",
-      "resultModal": "<strong>Remarque importante :</strong> Cette application ne prédit pas votre statut {{disease}} et ne diagnostique aucune maladie. Virufy effectue des recherches et utilise uniquement vos informations dans ce cadre. Virufy ne remplace pas un médecin. Consultez un professionnel de santé si nécessaire.",
-    "resultNotDetected": "{{disease}} : NON DÉTECTÉ",
-    "resultNotDetectedText": "Votre voix ne semble pas indiquer de signes de {{disease}}. <strong>Continuez à suivre les mesures appropriées</strong> et réévaluez-vous quotidiennement avec notre application.",
-    "resultDetected": "{{disease}} : DÉTECTÉ",
-    "resultNotAnalyze": "Impossible d'analyser la toux",
-    "resultModalDummy": "<strong>Remarque importante :</strong> Cette application est uniquement à des fins de démonstration et ne fournit pas de prédiction réelle. Participez à l'étude Virufy pour contribuer.",
-    "resultNotAnalyzeText": "Notre algorithme n'a pas pu déterminer votre statut {{disease}}. <strong>Veuillez soumettre une autre toux.</strong>",
-    "resultDetectedDummy": "{{disease}} : DÉTECTÉ <br/>(Exemple fictif)",
-    "resultDetectedText": "Votre voix présente des indicateurs possibles de {{disease}}. <strong>Contactez un professionnel de santé</strong> et prenez des précautions supplémentaires.",
-    "testForCovid": "Test COVID-19",
-    "nextButton": "Soumettre une autre toux",
-    "submitError": "Une erreur est survenue. Veuillez réessayer.",
-    "nextSteps": "Étapes suivantes"
+    "result": "Démo : exemple de résultat",
+    "likelyNegative": "Probablement négatif",
+    "likelyPositive": "Probablement positif",
+    "sampleNote": "<strong>Ceci est une démonstration, pas un test médical.</strong> Votre toux n’a pas été analysée. Il s’agit seulement de l’exemple de résultat choisi au début de la démonstration.",
+    "advice": "Si vous ne vous sentez pas bien, parlez-en à un médecin ou à un autre professionnel de santé.",
+    "returnHome": "Retour au début"
   },
   "footerReportProblems": {
-    "message": "Un problème ? Signaler une erreur"
+    "message": "Un problème ? Signalez-le"
   }
 }

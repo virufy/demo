@@ -35,7 +35,7 @@ export const InstructionTitle = styled.div`
   width: 100%;
   height: 29px;
 
-  font-family: Open Sans;
+  font-family: 'Open Sans', sans-serif;
   font-style: normal;
   font-weight: bold;
   font-size: 24px;
@@ -66,11 +66,11 @@ export const InstructionContainer = styled.div<{mt?: number; mb?: number;}>`
 
 export const InstructionSubtitle = styled.h2<InstructionSubtitleProps>`
   color: ${({ theme, fontColor }) => (fontColor || theme.colors.mineShaft)};
-  font-family: "Source Sans Pro";
-  ${({ fontSize = 14 }) => css`font-size: ${fontSize}px;`}
-  ${({ lineHeight }) => lineHeight && css`line-height: ${lineHeight}px;`}
+  font-family: 'Source Sans Pro', sans-serif;
+  ${({ fontSize = 18 }) => css`font-size: ${fontSize}px;`}
+  line-height: ${({ lineHeight }) => (lineHeight ? `${lineHeight}px` : 1.5)};
   margin-bottom: ${({ mb }) => `${mb}px`};
-  margin-right: 20px;
+  margin-inline-end: 20px;
   margin-top: ${({ mt }) => `${mt}px`};
   ${({ textAlign }) => textAlign && css`text-align: ${textAlign || 'left'};`}
   white-space: pre-wrap;
@@ -82,32 +82,33 @@ export const InstructionSubtitle = styled.h2<InstructionSubtitleProps>`
     font-weight: ${({ isBold }) => (isBold ? 600 : 400)}
   }
 
-  max-width: 289px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 
   @media screen and (${props => props.theme.breakpoints.tablet}){
-    margin-left: 0px;
-    max-width: 470px;
+    max-width: 520px;
   }
 `;
 
 export const InstructionBullets = styled.div`
-  width: 30px;
-  height: 30px;
+  flex: 0 0 36px;
+  height: 36px;
+  font-size: 18px;
   border-radius: 50%;
   background-color: ${({ theme }) => theme.colors.purple_10}; 
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0px 16px 0px 20px;
+  margin: 0;
+  margin-inline: 20px 14px;
   
   @media screen and (${props => props.theme.breakpoints.tablet}) {
-    margin: 0px 1rem;
+    margin-inline: 1rem;
   }
 `;
 
 export const BulletIndicator = styled.p`
-  color: ${({ theme }) => theme.colors.purple}; 
+  color: ${({ theme }) => theme.colors.darkPurple};
   font-weight: bold;
   margin:0px;
 `;
@@ -152,5 +153,22 @@ export const CoughLeft = styled(CoughLeftSVG)`
   @media screen and (${props => props.theme.breakpoints.tablet}) {
     width: 126px;
     height: 158px;
+  }
+`;
+
+export const DemoNote = styled.p`
+  max-width: 520px;
+  margin: 28px 20px 0;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background-color: ${({ theme }) => theme.colors.purple_10};
+  color: ${({ theme }) => theme.colors.darkBlack};
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  text-align: start;
+
+  @media screen and (${props => props.theme.breakpoints.tablet}) {
+    margin: 28px auto 0;
   }
 `;

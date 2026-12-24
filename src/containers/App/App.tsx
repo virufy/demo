@@ -1,5 +1,6 @@
 import React from 'react';
 import loadable from '@loadable/component';
+import { useTranslation } from 'react-i18next';
 import { Switch, Route, Redirect } from 'react-router-dom';
 
 // Components
@@ -11,8 +12,13 @@ import FooterInstallAsApp from 'components/FooterInstallAsApp';
 // Styles
 import { AppContainer } from './style';
 
+const Message = ({ id }: { id: 'loading' | 'notFound' }) => {
+  const { t } = useTranslation();
+  return <div>{t(`main:${id}`)}</div>;
+};
+
 const AsyncLoad = loadable(({ container }: { container: string }) => import(`containers/${container}`), {
-  fallback: <div>Loading ...</div>,
+  fallback: <Message id="loading" />,
   cacheKey: ({ container }: { container: string }) => container,
 });
 
@@ -30,7 +36,7 @@ const App = () => (
           </Route>
           <Redirect exact from="/" to="/welcome" />
           <Route>
-            <div>404 Page</div>
+            <Message id="notFound" />
           </Route>
         </Switch>
       </FullWidth>

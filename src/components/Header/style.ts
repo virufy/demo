@@ -54,7 +54,8 @@ export const HeaderContainer = styled.div<{ backgroundType?: HeaderType; }>`
 export const TitleContainer = styled.div`
   display:flex;
   flex-direction: column;
-  align-items: center; /* <<< ADD THIS LINE */
+  align-items: center;
+  padding: 0 56px; /* room for the back button */
 `;
 
 export type LogoSize = 'regular' | 'big';
@@ -68,9 +69,9 @@ export const Subtitle = styled.h1<{ colorType?: HeaderType; pb?: number; mt?: nu
   font-family: ${({ colorType }) => {
     switch (colorType) {
       case 'shapeDown':
-        return 'Biko';
+        return "'Biko', sans-serif";
       default:
-        return 'Open Sans';
+        return "'Open Sans', sans-serif";
     }
   }};
   font-weight: 700;
@@ -85,7 +86,7 @@ export const Subtitle = styled.h1<{ colorType?: HeaderType; pb?: number; mt?: nu
         return '32px';
       case 'shapeUp':
       default:
-        return '24px';
+        return '28px';
     }
   }};
   color: ${({ colorType }) => {
@@ -100,7 +101,7 @@ export const Subtitle = styled.h1<{ colorType?: HeaderType; pb?: number; mt?: nu
     }
   }};
   text-align: center;
-  margin-top: ${({ mt }) => `${mt || 33}px`}};
+  margin-top: ${({ mt }) => `${mt || 14}px`}};
   
   @media screen and (${props => props.theme.breakpoints.tablet}){
     padding-top: 0;
@@ -108,12 +109,12 @@ export const Subtitle = styled.h1<{ colorType?: HeaderType; pb?: number; mt?: nu
 `;
 
 export const Title = styled.h3<{ pb?: number;}>`
-  font-family: "Open Sans";
-  font-size: 14px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
   font-weight: bold;
-  line-height: 1.1;
+  line-height: 1.3;
   margin: 0 auto;
-  color: ${props => props.theme.colors.purple};
+  color: ${props => props.theme.colors.darkPurple};
   text-align: center;
   padding-bottom: ${({ pb }) => `${pb || 0}px`}};
 
@@ -122,16 +123,23 @@ export const Title = styled.h3<{ pb?: number;}>`
   }
 `;
 
-export const ArrowLefContainer = styled.div`
+export const ArrowLefContainer = styled.button`
   cursor: pointer;
-  padding-bottom: 10px;
-  padding-left: 20px;
+  border: 0;
+  background: none;
+  width: 48px;
+  height: 48px;
   position: absolute;
-  left:-8px;
-  top: 20px;
+  left: 4px;
+  top: 10px;
+
+  html[dir="rtl"] & {
+    left: auto;
+    right: 4px;
+    transform: scaleX(-1);
+  }
 
   @media screen and (${props => props.theme.breakpoints.tablet}){
-    padding: 0px 20px;
     > svg {
       width: 13.62px;
       height: 23.1px;
@@ -140,9 +148,9 @@ export const ArrowLefContainer = styled.div`
 `;
 
 export const ArrowLeft = styled(ArrowftSvg)`
-  fill: ${props => props.theme.colors.purple};
+  fill: ${props => props.theme.colors.darkPurple};
 `;
 
 export const CloseLeft = styled(CloseX)`
-  fill: ${props => props.theme.colors.purple};
+  fill: ${props => props.theme.colors.darkPurple};
 `;

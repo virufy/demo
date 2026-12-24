@@ -11,7 +11,7 @@ export const MicRecorderContainer = styled.div`
 export const MicButtonsContainer = styled.div`
   display:flex;
   justify-content: space-between;
-  width: 144px;
+  gap: 24px;
   margin: auto;
 `;
 
@@ -19,33 +19,30 @@ export const MicButtonWithText = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 96px;
 `;
 
 export const MicNote = styled.p`
-  font-size: 14px;
-  color: ${colors.lightDarkGray};
+  font-size: 18px;
+  font-weight: 600;
+  color: ${colors.darkBlack};
   margin-top: 8px;
   margin-bottom: 0px;
 `;
 export const MicRecorderButton = styled.button<{ disabled?: boolean; opacity?: boolean}>`
-  background-color: ${colors.purple};
-  width: 56px;
-  height: 56px;
+  background-color: ${colors.darkPurple};
+  width: 76px;
+  height: 76px;
   position: relative;
-  outline: none !important;
   border: none;
   border-radius: 50%;
   padding: 0;
   transition: background-color 0.25s;
-  opacity: ${props => (props.disabled || props.opacity ? '0.5' : '1')};
+  opacity: ${props => (props.disabled || props.opacity ? '0.4' : '1')};
 
   @supports not (-webkit-touch-callout: none) {
     /* CSS for other than iOS devices */
     -webkit-tap-highlight-color: transparent;
-  }
-
-  &:active {
-    background-color: ${colors.purple};
   }
 
   &:before {
@@ -59,11 +56,6 @@ export const MicRecorderButton = styled.button<{ disabled?: boolean; opacity?: b
     z-index: 1;
     border-radius: 50%;
   }
-
-  @media screen and (${props => props.theme.breakpoints.tablet}) {
-    width: 66px;
-    height: 66px;
-  }
 `;
 
 export const MicRecorderImage = styled.img`
@@ -75,23 +67,24 @@ export const MicRecorderImage = styled.img`
 `;
 
 export const MicRecorderStartImage = styled(MicRecorderImage)`
-  width: 27px;
-  height: 27px;
+  width: 36px;
+  height: 36px;
 `;
 
 export const MicRecorderStopImage = styled(MicRecorderImage)`
-  width: 15px;
-  height: 15px;
+  width: 22px;
+  height: 22px;
 `;
 
 export const MicRecorderTimerContainer = styled.div`
-  width: 70px;
-  height: 41px;
-  font-size: 1.25rem;
-  color: ${colors.purple};
+  direction: ltr;
+  min-width: 104px;
+  height: 52px;
+  font-size: 1.75rem;
+  color: ${colors.darkPurple};
   font-weight: bold;
-  font-family: 'Source Sans Pro';
-  border: 1px solid ${colors.purple};
+  font-family: 'Source Sans Pro', sans-serif;
+  border: 2px solid ${colors.darkPurple};
   border-radius: 15px;
   display: flex; 
   align-items: center; 
@@ -99,18 +92,19 @@ export const MicRecorderTimerContainer = styled.div`
   margin-bottom: 28px;
 
   @media screen and (${props => props.theme.breakpoints.tablet}) {
-    font-size: 1.75rem;
     margin-top: 22px;
   }
 `;
 
 export const MicRecorderTimerReleaseTextContainer = styled.div`
-  font-size: 16px;
-  line-height: 20px;
-  color: ${colors.red};
-  font-family: 'Source Sans Pro';
+  font-size: 18px;
+  line-height: 1.4;
+  color: #B3261E;
+  text-align: center;
+  font-family: 'Source Sans Pro', sans-serif;
   display: flex; 
   margin-left: 20px;
+  margin-right: 20px;
   margin-top:10px;
 `;
 

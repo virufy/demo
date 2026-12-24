@@ -254,6 +254,8 @@ const MicRecorder = ({
       <MicButtonsContainer>
         <MicButtonWithText>
           <MicRecorderButton
+            type="button"
+            aria-label={t('recordingsIntroduction:recordCough.record')}
             disabled={!micAllowed || recordingInProgress}
             onClick={handleStartRecording}
             onMouseDown={handleStartLongPress}
@@ -264,13 +266,15 @@ const MicRecorder = ({
           >
             <MicRecorderStartImage
               src={StartSVG}
-              alt="Start"
+              alt=""
             />
           </MicRecorderButton>
-          <MicNote>{t('recordingsIntroduction:recordCough.record')}</MicNote>
+          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.record')}</MicNote>
         </MicButtonWithText>
         <MicButtonWithText>
           <MicRecorderButton
+            type="button"
+            aria-label={t('recordingsIntroduction:recordCough.stop')}
             disabled={!micAllowed || !recordingInProgress}
             onClick={handleStopRecording}
             onMouseDown={handleStartLongPress}
@@ -281,10 +285,10 @@ const MicRecorder = ({
           >
             <MicRecorderStopImage
               src={StopSVG}
-              alt="Stop"
+              alt=""
             />
           </MicRecorderButton>
-          <MicNote>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
+          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
         </MicButtonWithText>
       </MicButtonsContainer>
     </MicRecorderContainer>

@@ -30,6 +30,8 @@ export const colors = {
   backgroundWhite: '#E5E5E5',
   red: '#F54E37',
   purple: '#3578DE',
+  darkPurple: '#2867C8', // purple for text and buttons, readable on white and on purple_10 (WCAG AA)
+  disabledGray: '#DCE2EA',
   lightPurple: '#7598F2',
   purple_50: 'rgba(53, 120, 222, 0.5)', // #3578DE 50%
   purple_10: 'rgba(53, 120, 222, 0.1)', // #3578DE 10%

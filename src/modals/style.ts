@@ -35,7 +35,7 @@ export const IOsContainer = styled.div`
   > *:first-child {
     margin-bottom: 15px;
     color: #21242C;
-    font-family: "Open Sans";
+    font-family: 'Open Sans', sans-serif;
   }
 
   > svg {
@@ -59,7 +59,7 @@ export const ChromeContainer = styled.div`
 
   > *:first-child {
     color: #21242C;
-    font-family: "Open Sans";
+    font-family: 'Open Sans', sans-serif;
     width: 198px;
     padding: 8px 15px;
     margin-top: 18px;

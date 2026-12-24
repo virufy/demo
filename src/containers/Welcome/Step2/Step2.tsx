@@ -29,18 +29,20 @@ import HeaderSplash from 'assets/images/headerSplash.png';
 import { scrollToTop } from 'helper/scrollHelper';
 
 // Data
-import { languageData } from 'data/lang';
+import { languageData, toSupportedLanguage } from 'data/lang';
 
 // Styles
 import Link from 'components/Link';
 import {
+  About,
   WelcomeContent,
   WelcomeStyledFormAlternative,
+  DemoNote,
+  DemoTitle,
   HeaderImageContainer,
   HeaderImage,
   LogoWhiteBG,
   BoldBlackText,
-  WelcomeNote,
   BoldBlackTextPrivacy,
 } from '../style';
 
@@ -64,29 +66,23 @@ const Step2 = (p: Wizard.StepProps) => {
     setTitle,
   } = useHeaderContext();
 
+  const { t, i18n } = useTranslation();
+  // Also maps a language code saved by an earlier version, such as "kr"
+  const initialLanguage = toSupportedLanguage(state?.[p.storeKey]?.language || i18n.language);
+
   // Hook Form
   const {
     control,
     formState,
     handleSubmit,
     watch,
-    reset,
     // setValue,
   } = useForm({
-    defaultValues: state?.[p.storeKey],
+    defaultValues: { ...state?.[p.storeKey], language: initialLanguage },
     resolver: yupResolver(schema),
     mode: 'onChange',
   });
   const { isValid } = formState;
-  const { t, i18n } = useTranslation();
-
-  React.useEffect(() => {
-    // NOTE: repopulate default values
-    if (state && state[p.storeKey]) {
-      reset(state[p.storeKey]);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [activeStep, setActiveStep] = useState(true);
@@ -122,41 +118,35 @@ const Step2 = (p: Wizard.StepProps) => {
 
   const lang = watch('language');
 
-  // when language changes, update i18n AND set html lang/dir so CSS and browser layout follow
+  // i18n.ts sets <html lang> and the reading direction when the language changes
   React.useEffect(() => {
-    if (!lang) return;
-    i18n.changeLanguage(lang);
-    try {
-      const html = document.documentElement;
-      html.lang = lang;
-      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    } catch (err) {
-      // ignore in non-browser contexts
-      // console.warn('Could not set html lang/dir', err);
-    }
+    if (lang) i18n.changeLanguage(lang);
   }, [i18n, lang]);
 
   return (
-    /* set dir on top container too so children adopt proper alignment */
-    <WelcomeStyledFormAlternative dir={i18n.language === 'ar' ? 'rtl' : 'ltr'}>
+    <WelcomeStyledFormAlternative>
       <HeaderImageContainer>
         <HeaderImage
           src={HeaderSplash}
+          alt=""
         />
         <LogoWhiteBG />
       </HeaderImageContainer>
 
+      <DemoTitle>{t('main:title')}</DemoTitle>
+
       {/* Language */}
-      <BoldBlackText>
-        {t('main:selectYourLanguage', 'Language')}
+      <BoldBlackText as="label" htmlFor="language" style={{ display: 'block' }}>
+        {t('main:selectYourLanguage')}
       </BoldBlackText>
 
       <Controller
         control={control}
         name="language"
-        defaultValue={i18n.language.split('-')[0] || languageData[0].code}
+        defaultValue={initialLanguage}
         render={({ onChange, value }) => (
           <Dropdown
+            id="language"
             onChange={e => onChange(e.currentTarget.value)}
             value={value}
           >
@@ -166,6 +156,7 @@ const Step2 = (p: Wizard.StepProps) => {
                   key={code}
                   id={code}
                   value={code}
+                  lang={code}
                 >
                   {label}
                 </option>
@@ -175,26 +166,25 @@ const Step2 = (p: Wizard.StepProps) => {
         )}
       />
 
+      <DemoNote>
+        <Trans i18nKey="main:demoNote" />
+      </DemoNote>
+
+      <SetResult />
+
       <WelcomeContent>
-        <WelcomeNote style={{ textAlign: i18n.language === 'ar' ? 'right' : 'left' }}>
-          <Trans i18nKey="main:virufyInfo">
-            Virufy is a robust <strong>501(c)(3) nonprofit</strong> company with <strong>250 volunteers/staff</strong> and <strong>50 partner organizations</strong> including Amazon Web Services, Stanford COVID-19 Response Innovation Lab, and One Young World. We've developed a smartphone app which leverages AI to analyze the signature of recorded coughs to determine disease risk status (<strong>e.g. TB, COPD, COVID-19, flu</strong>). Virufy is supported by faculty and alumni from Stanford, MIT, and Harvard.
-            <br /><br />
-            By collecting <strong>coughs recordings</strong> from people around the world, Virufy is improving the robustness of its AI algorithm in recognizing unique disease sound patterns.
-            <br /><br />
-            <strong>Please note:</strong> This form is for data collection only. It will not predict your COVID-19 status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsibility to seek medical advice from your doctor.
-          </Trans>
-        </WelcomeNote>
+        <About>
+          <summary>{t('main:aboutUsTitle')}</summary>
+          <Trans i18nKey="main:virufyInfo" />
+        </About>
 
         <BoldBlackTextPrivacy>
           <Link to="https://virufy.org/privacy_policy/" target="_blank">
-            <Trans i18nKey="main:privacyPolicy">
-              By proceeding you accept the terms of our Privacy Policy
-            </Trans>
+            {t('main:privacyPolicy')}
           </Link>
         </BoldBlackTextPrivacy>
 
-               {activeStep && (
+        {activeStep && (
           <Portal>
             <WizardButtons
               invert
@@ -205,10 +195,6 @@ const Step2 = (p: Wizard.StepProps) => {
           </Portal>
         )}
       </WelcomeContent>
-
-      <div style={{ marginBottom: '50px' }}>
-        <SetResult />
-      </div>
     </WelcomeStyledFormAlternative>
   );
 };

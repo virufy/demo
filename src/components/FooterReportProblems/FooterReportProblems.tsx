@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import Link from 'components/Link';
 
 // Data
+import { toSupportedLanguage } from 'data/lang';
 import { reportProblemForm } from 'data/reportProblemForm';
 
 // Styles
@@ -15,7 +16,7 @@ const FooterReportProblems = () => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
 
-  const lang = i18n.language;
+  const form = (reportProblemForm as Record<string, string>)[toSupportedLanguage(i18n.language)] || reportProblemForm.en;
 
   if (location.pathname === '/welcome' || location.pathname === '/welcome/step-2') return null;
 
@@ -23,13 +24,9 @@ const FooterReportProblems = () => {
     <FooterContainer
       id="footer-report-problems"
     >
-      {
-        lang && (
-          <Link to={reportProblemForm[lang as FeedbackLanguage]} target="_blank">
-            { t('footerReportProblems:message')}
-          </Link>
-        )
-      }
+      <Link to={form} target="_blank">
+        {t('footerReportProblems:message')}
+      </Link>
     </FooterContainer>
   );
 };
