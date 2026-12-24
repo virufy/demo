@@ -36,10 +36,10 @@ test.each(others)('%s has every text, translated, with the same markup as Englis
 
 test('every text the app asks for exists', () => {
   const used = sources(path.resolve(process.cwd(), 'src')).flatMap(file => (
-    fs.readFileSync(file, 'utf8').match(/\b(main|helpVirufy|setResult|recordingsIntroduction|recordingsRecord|predictionResult|footerReportProblems):[A-Za-z0-9.]+/g) || []
+    fs.readFileSync(file, 'utf8').match(/\b(main|helpVirufy|setResult|recordingsIntroduction|micHelp|recordingsRecord|predictionResult|footerReportProblems):[A-Za-z0-9.]+/g) || []
   ));
   expect(used.length).toBeGreaterThan(20);
-  used.forEach(key => expect(Object.keys(all.en)).toContain(key.replace(':', '.')));
+  used.filter(key => !key.endsWith('.')).forEach(key => expect(Object.keys(all.en)).toContain(key.replace(':', '.')));
 });
 
 test.each(Object.keys(all))('%s never shows a percentage or a condition name', code => {

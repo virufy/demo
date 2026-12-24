@@ -35,6 +35,51 @@
     "releaseButtonStart": "Kaydı başlatmak için parmağınızı kaldırın",
     "releaseButtonStop": "Kaydı durdurmak için parmağınızı kaldırın"
   },
+  "micHelp": {
+    "blocked": {
+      "title": "Lütfen mikrofona izin verin",
+      "text": "Tarayıcınız mikrofonu engelliyor. Açmak için:"
+    },
+    "ask": {
+      "title": "Lütfen mikrofona izin verin",
+      "text": "Demo, öksürüğünüzü kaydetmek için mikrofona ihtiyaç duyar. “{{button}}” düğmesine dokunun. Tarayıcınız sorduğunda “İzin ver” seçeneğini seçin."
+    },
+    "waiting": {
+      "title": "Lütfen mikrofona izin verin",
+      "text": "Tarayıcınız mikrofonu kullanmak için izin istiyor. “İzin ver” seçeneğini seçin. Bu soruyu görmüyorsanız “{{button}}” düğmesine dokunun."
+    },
+    "none": {
+      "title": "Mikrofon bulunamadı",
+      "text": "Bir mikrofon bağlayın veya bu demoyu bir telefonda açın. Ardından “{{button}}” düğmesine dokunun."
+    },
+    "busy": {
+      "title": "Mikrofon çalışmıyor",
+      "text": "Başka bir uygulama mikrofonu kullanıyor olabilir. Görüntülü arama uygulamaları gibi mikrofon kullanan diğer uygulamaları kapatın. Ardından “{{button}}” düğmesine dokunun."
+    },
+    "page": {
+      "title": "Lütfen demoyu tarayıcınızda açın",
+      "text": "Mikrofon burada kullanılamıyor. Bu adresi Safari veya Chrome’da açın:"
+    },
+    "stopped": {
+      "title": "Kayıt durdu",
+      "text": "Mikrofon kapatıldı veya bağlantısı kesildi. “{{button}}” düğmesine dokunun, ardından tekrar kaydedin."
+    },
+    "steps": {
+      "iphone1": "Adres çubuğunun solundaki simgeye, ardından “Web Sitesi Ayarları”na veya “…” düğmesine dokunun.",
+      "iphone2": "Mikrofon için “İzin Ver” seçeneğini seçin.",
+      "iphoneApp1": "Ayarlar uygulamasını açın, “Uygulamalar”a dokunun ve bu tarayıcıyı seçin.",
+      "iphoneApp2": "Mikrofonu açın.",
+      "android1": "Adres çubuğunun solundaki simgeye, ardından “İzinler”e dokunun.",
+      "android2": "Mikrofonu açın.",
+      "desktop1": "Adres çubuğunun solundaki simgeye tıklayın.",
+      "desktop2": "Mikrofona izin verin veya engeli kaldırın.",
+      "mac1": "Ekranın üst kısmındaki menüden Safari, “Ayarlar” ve ardından “Web Siteleri”ni seçin.",
+      "mac2": "Mikrofon’u seçin, ardından virufy.org için “İzin Ver” seçeneğini seçin.",
+      "last": "Buraya dönün ve “{{button}}” düğmesine dokunun."
+    },
+    "still": "Mikrofon hâlâ çalışmıyor.",
+    "device": "Cihazınızın ayarlarını da kontrol edin. Bu tarayıcının mikrofonu kullanma iznine ihtiyacı var."
+  },
   "recordingsRecord": {
     "next": "Devam",
     "textCount": "Örnek sonucu görmek için Devam’a dokunun."

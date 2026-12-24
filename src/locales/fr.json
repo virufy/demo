@@ -35,6 +35,51 @@
     "releaseButtonStart": "Relâchez pour commencer l’enregistrement",
     "releaseButtonStop": "Relâchez pour arrêter l’enregistrement"
   },
+  "micHelp": {
+    "blocked": {
+      "title": "Autorisez le micro",
+      "text": "Votre navigateur bloque le micro. Pour l’activer :"
+    },
+    "ask": {
+      "title": "Autorisez le micro",
+      "text": "La démo a besoin du micro pour enregistrer votre toux. Appuyez sur « {{button}} ». Quand votre navigateur vous le demande, choisissez « Autoriser »."
+    },
+    "waiting": {
+      "title": "Autorisez le micro",
+      "text": "Votre navigateur demande à utiliser le micro. Choisissez « Autoriser ». Si vous ne voyez pas la demande, appuyez sur « {{button}} »."
+    },
+    "none": {
+      "title": "Aucun micro trouvé",
+      "text": "Branchez un micro ou ouvrez cette démo sur un téléphone. Appuyez ensuite sur « {{button}} »."
+    },
+    "busy": {
+      "title": "Le micro ne fonctionne pas",
+      "text": "Une autre application l’utilise peut-être. Fermez les autres applications qui utilisent le micro, comme les applications d’appel vidéo. Appuyez ensuite sur « {{button}} »."
+    },
+    "page": {
+      "title": "Ouvrez la démo dans votre navigateur",
+      "text": "Le micro ne peut pas être utilisé ici. Ouvrez cette adresse dans Safari ou Chrome :"
+    },
+    "stopped": {
+      "title": "L’enregistrement s’est arrêté",
+      "text": "Le micro a été coupé ou débranché. Appuyez sur « {{button}} », puis enregistrez à nouveau."
+    },
+    "steps": {
+      "iphone1": "Appuyez sur l’icône à gauche de la barre d’adresse, puis sur « Réglages du site web » ou sur le bouton « … ».",
+      "iphone2": "Pour Micro, choisissez « Autoriser ».",
+      "iphoneApp1": "Ouvrez l’app Réglages, appuyez sur « Apps », puis choisissez ce navigateur.",
+      "iphoneApp2": "Activez Micro.",
+      "android1": "Appuyez sur l’icône à gauche de la barre d’adresse, puis sur « Autorisations ».",
+      "android2": "Activez Micro.",
+      "desktop1": "Cliquez sur l’icône à gauche de la barre d’adresse.",
+      "desktop2": "Autorisez le micro ou supprimez le blocage.",
+      "mac1": "Dans le menu en haut de l’écran, choisissez Safari, « Réglages », puis « Sites web ».",
+      "mac2": "Choisissez Micro, puis « Autoriser » pour virufy.org.",
+      "last": "Revenez ici et appuyez sur « {{button}} »."
+    },
+    "still": "Le micro ne fonctionne toujours pas.",
+    "device": "Vérifiez aussi les réglages de votre appareil. Ce navigateur doit avoir l’autorisation d’utiliser le micro."
+  },
   "recordingsRecord": {
     "next": "Continuer",
     "textCount": "Appuyez sur Continuer pour voir l’exemple de résultat."

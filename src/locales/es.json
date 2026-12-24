@@ -35,6 +35,51 @@
     "releaseButtonStart": "Suelte para empezar a grabar",
     "releaseButtonStop": "Suelte para detener la grabación"
   },
+  "micHelp": {
+    "blocked": {
+      "title": "Permita el uso del micrófono",
+      "text": "Su navegador está bloqueando el micrófono. Para activarlo:"
+    },
+    "ask": {
+      "title": "Permita el uso del micrófono",
+      "text": "La demostración necesita el micrófono para grabar su tos. Toque “{{button}}”. Cuando el navegador le pregunte, elija “Permitir”."
+    },
+    "waiting": {
+      "title": "Permita el uso del micrófono",
+      "text": "Su navegador le está preguntando si puede usar el micrófono. Elija “Permitir”. Si no ve la pregunta, toque “{{button}}”."
+    },
+    "none": {
+      "title": "No se encontró ningún micrófono",
+      "text": "Conecte un micrófono o abra esta demostración en un teléfono. Después, toque “{{button}}”."
+    },
+    "busy": {
+      "title": "El micrófono no funciona",
+      "text": "Es posible que otra aplicación lo esté usando. Cierre las demás aplicaciones que usen el micrófono, como las de videollamadas. Después, toque “{{button}}”."
+    },
+    "page": {
+      "title": "Abra la demostración en su navegador",
+      "text": "Aquí no se puede usar el micrófono. Abra esta dirección en Safari o Chrome:"
+    },
+    "stopped": {
+      "title": "La grabación se detuvo",
+      "text": "El micrófono se apagó o se desconectó. Toque “{{button}}” y vuelva a grabar."
+    },
+    "steps": {
+      "iphone1": "Toque el icono a la izquierda de la barra de direcciones y luego la configuración del sitio web o el botón “…”.",
+      "iphone2": "En Micrófono, elija “Permitir”.",
+      "iphoneApp1": "Abra la app Configuración (o Ajustes), toque “Apps” y elija este navegador.",
+      "iphoneApp2": "Active Micrófono.",
+      "android1": "Toque el icono a la izquierda de la barra de direcciones y luego “Permisos”.",
+      "android2": "Active Micrófono.",
+      "desktop1": "Haga clic en el icono a la izquierda de la barra de direcciones.",
+      "desktop2": "Permita el micrófono o quite el bloqueo.",
+      "mac1": "En el menú de la parte superior de la pantalla, elija Safari, “Configuración” (o “Ajustes”) y luego “Sitios web”.",
+      "mac2": "Elija Micrófono y luego “Permitir” para virufy.org.",
+      "last": "Vuelva aquí y toque “{{button}}”."
+    },
+    "still": "El micrófono sigue sin funcionar.",
+    "device": "Revise también la configuración de su dispositivo. Este navegador necesita permiso para usar el micrófono."
+  },
   "recordingsRecord": {
     "next": "Continuar",
     "textCount": "Toque Continuar para ver el resultado de ejemplo."

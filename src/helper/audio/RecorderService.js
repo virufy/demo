@@ -45,9 +45,17 @@ export default class RecorderService {
       this.onAudioProcessFn = evt => config.onAudioProcesss(evt);
       this.em.addEventListener('onaudioprocess', this.onAudioProcessFn);
     }
+    if (config.onInterrupted) {
+      this.em.addEventListener('interrupted', config.onInterrupted);
+    }
+    this.onInterrupted = config.onInterrupted;
   }
 
   cleanup = () => {
+    this.cancelStart();
+    if (this.onInterrupted) {
+      this.em.removeEventListener('interrupted', this.onInterrupted);
+    }
     if (this.config.onRecording) {
       this.em.removeEventListener('recording', this.recordingFn);
     }
@@ -65,21 +73,7 @@ export default class RecorderService {
     return new Worker(URL.createObjectURL(blob));
   };
 
-  startRecording = timeslice => {
-    if (this.state !== 'inactive') {
-      return;
-    }
-
-    // This is the case on ios/chrome, when clicking links from within ios/slack (sometimes), etc.
-    if (
-      !navigator
-      || !navigator.mediaDevices
-      || !navigator.mediaDevices.getUserMedia
-    ) {
-      // alert('Missing support for navigator.mediaDevices.getUserMedia'); // temp: helps when testing for strange issues on ios/safari
-      return;
-    }
-
+  _setUpAudio = () => {
     this.audioCtx = new AudioContext({
       sampleRate: this.config.sampleRate,
     });
@@ -148,6 +142,34 @@ export default class RecorderService {
         this._onDataAvailable(event);
       });
     }
+  };
+
+  // Forgets a start that is still waiting for the visitor to answer the browser's microphone question.
+  cancelStart = () => {
+    if (this.pendingStart) {
+      this.pendingStart = null;
+      this._release();
+    }
+  };
+
+  // Resolves to true once recording has started, and rejects when the microphone cannot be used.
+  startRecording = async timeslice => {
+    if (this.state !== 'inactive') {
+      return false;
+    }
+    this.cancelStart();
+
+    // This is the case on ios/chrome, when clicking links from within ios/slack (sometimes), etc.
+    if (
+      !navigator
+      || !navigator.mediaDevices
+      || !navigator.mediaDevices.getUserMedia
+    ) {
+      throw new Error('unsupported');
+    }
+
+    const thisStart = {};
+    this.pendingStart = thisStart;
 
     // Setup media constraints
     const userMediaConstraints = {
@@ -160,15 +182,29 @@ export default class RecorderService {
     }
 
     // This will prompt user for permission if needed
-    return navigator.mediaDevices
-      .getUserMedia(userMediaConstraints)
-      .then(stream => {
+    let stream;
+    try {
+      this._setUpAudio();
+      stream = await navigator.mediaDevices.getUserMedia(userMediaConstraints);
+      if (this.pendingStart === thisStart) {
         this._startRecordingWithStream(stream, timeslice);
-      })
-      .catch(error => {
-        // alert(`Error with getUserMedia: ${error.message}`); // temp: helps when testing for strange issues on ios/safari
-        console.log(error);
-      });
+        this.pendingStart = null;
+        return true;
+      }
+    } catch (error) {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+      if (this.pendingStart === thisStart) {
+        this.cancelStart();
+        this.state = 'inactive';
+        throw error;
+      }
+      return false;
+    }
+    // Cancelled while the browser was asking: turn the microphone off again.
+    stream.getTracks().forEach(track => track.stop());
+    return false;
   };
 
   setMicGain = newGain => {
@@ -178,8 +214,20 @@ export default class RecorderService {
     }
   };
 
+  // The visitor or the system turned the microphone off, or it was unplugged, during the recording.
+  _stopIfMicEnded = () => {
+    if (this.state === 'recording' && this.micAudioStream.getAudioTracks().every(track => track.readyState === 'ended')) {
+      this.state = 'inactive';
+      clearInterval(this.slicing);
+      this._release();
+      this.em.dispatchEvent(new Event('interrupted'));
+    }
+  };
+
   _startRecordingWithStream = (stream, timeslice) => {
     this.micAudioStream = stream;
+
+    stream.getAudioTracks().forEach(track => track.addEventListener('ended', this._stopIfMicEnded));
 
     this.inputStreamNode = this.audioCtx.createMediaStreamSource(
       this.micAudioStream,
@@ -252,6 +300,7 @@ export default class RecorderService {
   };
 
   _onAudioProcess = e => {
+    this._stopIfMicEnded(); // in case the browser sent no 'ended' event
     // console.log('onaudioprocess', e)
     // let inputBuffer = e.inputBuffer
     // let outputBuffer = e.outputBuffer
@@ -341,26 +390,7 @@ export default class RecorderService {
     }
   };
 
-  _onDataAvailable = evt => {
-    // console.log('state', this.mediaRecorder.state)
-    // console.log('evt.data', evt.data)
-
-    this.chunks.push(evt.data);
-    this.chunkType = evt.data.type;
-
-    if (this.state !== 'inactive') {
-      return;
-    }
-
-    const blob = new Blob(this.chunks, { type: this.chunkType });
-    const blobUrl = URL.createObjectURL(blob);
-    const recording = {
-      ts: new Date().getTime(),
-      blobUrl,
-      mimeType: blob.type,
-      size: blob.size,
-    };
-
+  _release = () => {
     this.chunks = [];
     this.chunkType = null;
 
@@ -399,12 +429,39 @@ export default class RecorderService {
 
     if (this.config.stopTracksAndCloseCtxWhenFinished) {
       // This removes the red bar in iOS/Safari
-      this.micAudioStream.getTracks().forEach(track => track.stop());
-      this.micAudioStream = null;
+      if (this.micAudioStream) {
+        this.micAudioStream.getTracks().forEach(track => track.stop());
+        this.micAudioStream = null;
+      }
 
-      this.audioCtx.close();
-      this.audioCtx = null;
+      if (this.audioCtx) {
+        this.audioCtx.close();
+        this.audioCtx = null;
+      }
     }
+  };
+
+  _onDataAvailable = evt => {
+    // console.log('state', this.mediaRecorder.state)
+    // console.log('evt.data', evt.data)
+
+    this.chunks.push(evt.data);
+    this.chunkType = evt.data.type;
+
+    if (this.state !== 'inactive') {
+      return;
+    }
+
+    const blob = new Blob(this.chunks, { type: this.chunkType });
+    const blobUrl = URL.createObjectURL(blob);
+    const recording = {
+      ts: new Date().getTime(),
+      blobUrl,
+      mimeType: blob.type,
+      size: blob.size,
+    };
+
+    this._release();
 
     this.em.dispatchEvent(
       new CustomEvent('recording', { detail: { recording } }),
