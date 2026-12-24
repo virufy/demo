@@ -11,8 +11,6 @@ import App from 'containers/App';
 import { theme } from 'theme';
 
 // Fonts
-import SFProDisplayWoff from 'assets/fonts/SFProDisplay.woff';
-import SFProDisplayWoff2 from 'assets/fonts/SFProDisplay.woff2';
 import BikoBoldWoff from 'assets/fonts/BikoBold.woff';
 import BikoBoldWoff2 from 'assets/fonts/BikoBold.woff2';
 
@@ -35,15 +33,6 @@ const GlobalStyle = createGlobalStyle`
     margin: 0;
     display: flex;
 
-    @font-face {
-        font-family: 'SFProDisplay';
-        src: local('SFProDisplay'), local('SFProDisplay'),
-        url(${SFProDisplayWoff2}) format('woff2'),
-        url(${SFProDisplayWoff}) format('woff');
-        font-weight: 400;
-        font-style: normal;
-    }
-    
     @font-face {
       font-family: 'Biko';
       src: local('BikoBold'), local('BikoBold'),
