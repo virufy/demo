@@ -1,11 +1,20 @@
 name: Deploy CRA to GitHub Pages
 
+# This is the only workflow that should publish virufy.org/demo.
+# Settings > Pages > Source must be "GitHub Actions". With "Deploy from a branch", GitHub also publishes
+# the repository's README as /demo on every push to main.
 on:
   push:
     branches: [main]
+  workflow_dispatch: # publish again by hand, without a new commit
 
 permissions:
   contents: read
+
+# One publish at a time, so an older one cannot finish last
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
