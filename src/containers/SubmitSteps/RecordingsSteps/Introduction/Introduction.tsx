@@ -8,9 +8,6 @@ import { SubmitSteps, useStateMachine } from 'little-state-machine';
 // Header Control
 import useHeaderContext from 'hooks/useHeaderContext';
 
-// Hooks
-import useWindowSize from 'hooks/useWindowSize';
-
 // Utils
 import { scrollToTop } from 'helper/scrollHelper';
 import { updateAction } from 'utils/wizard';
@@ -26,6 +23,7 @@ import {
   CoughLeft,
   InstructionBullets,
   BulletIndicator,
+  DemoNote,
   InstructionContainer,
 } from './style';
 
@@ -54,7 +52,6 @@ const Introduction = ({
   } = useHeaderContext();
   const history = useHistory();
   const { t } = useTranslation();
-  const { width } = useWindowSize();
   // Handlers
   const handleDoBack = React.useCallback(() => {
     if (previousStep) {
@@ -66,12 +63,14 @@ const Introduction = ({
 
 
   const handleNext = React.useCallback(
-    values => {
+    () => {
       if (nextStep) {
+        // The recording is dropped here. The store is saved to localStorage, so nothing about it goes in;
+        // this also clears what earlier versions left there.
         actions.updateAction({
           [metadata?.currentLogic]: {
-            recordingFile: values.recordingFile,
-            uploadedFile: null,
+            recordingFile: undefined,
+            uploadedFile: undefined,
           },
         });
         history.push(nextStep, { from: 'step-record' });
@@ -92,16 +91,13 @@ const Introduction = ({
   return (
     <>
       <MainContainer>
+        <DemoNote>{t('recordingsIntroduction:recordCough.demoNote')}</DemoNote>
         <InstructionContainer mt={40} mb={30}>
           <InstructionBullets>
             <BulletIndicator>1</BulletIndicator>
           </InstructionBullets>
-          <InstructionSubtitle mt={width && width > 560 ? 0 : 0} textAlign="left" isBold>
-            <Trans i18nKey="recordingsIntroduction:recordCough.intro1">
-              Find a <strong>quiet environment</strong> at least
-              <strong>20 ft (6m)</strong> away from others and wear a cloth or surgical mask.
-              If you are feeling ill, please sit down.
-            </Trans>
+          <InstructionSubtitle mt={0} textAlign="start" isBold>
+            <Trans i18nKey="recordingsIntroduction:recordCough.intro1" />
           </InstructionSubtitle>
         </InstructionContainer>
         <SocialDistancing />
@@ -109,12 +105,8 @@ const Introduction = ({
           <InstructionBullets>
             <BulletIndicator>2</BulletIndicator>
           </InstructionBullets>
-          <InstructionSubtitle mt={width && width > 560 ? 0 : 0} textAlign="left" isBold>
-            <Trans i18nKey="recordingsIntroduction:recordCough.intro2">
-              Hold your device <strong>1-2 ft (30-60 cm)</strong> away from your mouth and
-              <strong>do not obstruct</strong> or cover your device with plastic.
-              Do not cough violently or too forcefully.
-            </Trans>
+          <InstructionSubtitle mt={0} textAlign="start" isBold>
+            <Trans i18nKey="recordingsIntroduction:recordCough.intro2" />
           </InstructionSubtitle>
         </InstructionContainer>
         <CoughLeft />
@@ -122,12 +114,8 @@ const Introduction = ({
           <InstructionBullets>
             <BulletIndicator>3</BulletIndicator>
           </InstructionBullets>
-          <InstructionSubtitle mt={width && width > 560 ? 0 : 0} textAlign="left" isBold>
-            <Trans i18nKey="recordingsIntroduction:recordCough.text">
-              Click the record button below and
-              <strong>cough intentionally three times with a deep breath between each cough.</strong>
-              When you are done, tap the stop button.
-            </Trans>
+          <InstructionSubtitle mt={0} textAlign="start" isBold>
+            <Trans i18nKey="recordingsIntroduction:recordCough.text" />
           </InstructionSubtitle>
         </InstructionContainer>
         <Record
@@ -140,11 +128,8 @@ const Introduction = ({
           <InstructionBullets>
             <BulletIndicator>4</BulletIndicator>
           </InstructionBullets>
-          <InstructionSubtitle mt={width && width > 560 ? 0 : 0} textAlign="left">
-            <Trans i18nKey="recordingsRecord:textCount">
-              Click the record button below and cough intentionally three times with a deep breath between
-              each cough. When you are done, tap the stop button.
-            </Trans>
+          <InstructionSubtitle mt={0} textAlign="start">
+            <Trans i18nKey="recordingsRecord:textCount" />
           </InstructionSubtitle>
         </InstructionContainer>
       </MainContainer>

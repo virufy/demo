@@ -44,18 +44,18 @@ const PWAInstallModal = ({ close }: PWAInstallModalProps) => {
   return (
     <Backdrop>
       <Container>
-        <CloseButton onClick={close}>
+        <CloseButton onClick={close} aria-label={t('main:close')}>
           <CrossSVG />
         </CloseButton>
         {
           iOSSafari ? (
             <IOsContainer>
-              <div>{t('addToHomeScreen', 'Add to Home Screen')}</div>
+              <div>{t('main:addToHomeScreen')}</div>
               <CurvedArrowSVG />
             </IOsContainer>
           ) : (
             <ChromeContainer>
-              <div>{t('addToHomeScreen', 'Add to Home Screen')}</div>
+              <div>{t('main:addToHomeScreen')}</div>
               <CurvedArrowSVG />
             </ChromeContainer>
           )

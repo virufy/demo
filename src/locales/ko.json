@@ -1,0 +1,53 @@
+{
+  "main": {
+    "title": "기침 검사 데모",
+    "demoNote": "<strong>이것은 데모입니다.</strong> 기침 검사 앱이 어떤 모습일지 보여 줍니다. 기침 녹음은 분석, 저장 또는 전송되지 않습니다. 예시 결과는 아래에서 직접 고릅니다. 이것은 의학적 검사가 아닙니다.",
+    "selectYourLanguage": "언어",
+    "aboutUsTitle": "Virufy 소개",
+    "virufyInfo": "<strong>Virufy</strong>는 기침 소리로 호흡기 질환을 선별하는 데 AI가 어떻게 도움이 될 수 있는지 연구하는 <strong>미국 501(c)(3) 비영리 단체</strong>입니다. Amazon Web Services, 스탠퍼드 대학교 COVID-19 Response Innovation Lab, One Young World를 비롯한 <strong>50개 기관</strong>과 협력하며, <strong>250명의 자원봉사자와 직원</strong>이 함께하고 있습니다. 스탠퍼드, MIT, 하버드의 교수진과 동문이 저희 활동을 지원합니다.",
+    "privacyPolicy": "개인정보 처리방침",
+    "createdBy": "제작",
+    "loading": "불러오는 중...",
+    "notFound": "페이지를 찾을 수 없습니다",
+    "back": "뒤로",
+    "close": "닫기",
+    "addToHomeScreen": "홈 화면에 추가"
+  },
+  "helpVirufy": {
+    "installApp": "앱으로 설치",
+    "nextButton": "데모 시작"
+  },
+  "setResult": {
+    "selectResult": "마지막에 표시할 예시 결과를 선택하세요"
+  },
+  "recordingsIntroduction": {
+    "recordCough": {
+      "header": "기침 녹음하기",
+      "title": "안내",
+      "intro1": "다른 사람과 <strong>6m 이상</strong> 떨어진 <strong>조용한 곳</strong>에서 천 마스크나 수술용 마스크를 착용하세요. 몸이 좋지 않으면 앉아서 진행하세요.",
+      "intro2": "기기를 입에서 <strong>30~60cm</strong> 떨어뜨려 들고 <strong>기기를 가리지 마세요</strong>. 너무 세게 기침하지 마세요.",
+      "text": "녹음 버튼을 누르고 휴대폰 아래쪽을 향해 <strong>3번 기침하세요</strong>. 기침 사이에는 <strong>심호흡</strong>을 하세요. 끝나면 중지 버튼을 누르세요.",
+      "record": "녹음",
+      "stop": "중지",
+      "demoNote": "이것은 데모입니다. 녹음된 음성은 이 기기 밖으로 전송되지 않으며 분석되거나 저장되지도 않습니다."
+    },
+    "retryButton": "다시 시도",
+    "releaseButtonStart": "손을 떼면 녹음이 시작됩니다",
+    "releaseButtonStop": "손을 떼면 녹음이 중지됩니다"
+  },
+  "recordingsRecord": {
+    "next": "계속",
+    "textCount": "‘계속’을 누르면 예시 결과가 표시됩니다."
+  },
+  "predictionResult": {
+    "result": "데모: 예시 결과",
+    "likelyNegative": "음성일 가능성이 높음",
+    "likelyPositive": "양성일 가능성이 높음",
+    "sampleNote": "<strong>이것은 데모이며 의학적 검사가 아닙니다.</strong> 기침 소리는 분석되지 않았습니다. 이 결과는 데모를 시작할 때 선택한 예시일 뿐입니다.",
+    "advice": "몸이 좋지 않으면 의사나 다른 의료 전문가와 상담하세요.",
+    "returnHome": "처음으로 돌아가기"
+  },
+  "footerReportProblems": {
+    "message": "문제가 있나요? 알려 주세요"
+  }
+}

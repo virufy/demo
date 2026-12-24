@@ -1,0 +1,53 @@
+{
+  "main": {
+    "title": "Demonstração de análise de tosse",
+    "demoNote": "<strong>Isto é uma demonstração.</strong> Ela mostra como poderia ser um aplicativo de análise de tosse. A gravação da sua tosse não é analisada, salva nem enviada. Você escolhe o resultado de exemplo abaixo. Isto não é um exame médico.",
+    "selectYourLanguage": "Idioma",
+    "aboutUsTitle": "Sobre a Virufy",
+    "virufyInfo": "A <strong>Virufy</strong> é uma <strong>organização sem fins lucrativos 501(c)(3)</strong> que pesquisa como a IA poderia ajudar na triagem de doenças respiratórias a partir do som da tosse. Trabalhamos com <strong>50 organizações</strong>, incluindo a Amazon Web Services, o COVID-19 Response Innovation Lab da Universidade Stanford e a One Young World, e contamos com <strong>250 voluntários e colaboradores</strong>. Professores e ex-alunos de Stanford, do MIT e de Harvard apoiam nosso trabalho.",
+    "privacyPolicy": "Política de Privacidade",
+    "createdBy": "Criado por",
+    "loading": "Carregando...",
+    "notFound": "Página não encontrada",
+    "back": "Voltar",
+    "close": "Fechar",
+    "addToHomeScreen": "Adicionar à tela inicial"
+  },
+  "helpVirufy": {
+    "installApp": "Instalar como aplicativo",
+    "nextButton": "Iniciar demonstração"
+  },
+  "setResult": {
+    "selectResult": "Escolha o resultado de exemplo que aparecerá no final"
+  },
+  "recordingsIntroduction": {
+    "recordCough": {
+      "header": "Grave sua tosse",
+      "title": "Instruções",
+      "intro1": "Encontre um <strong>lugar silencioso</strong>, a pelo menos <strong>6 metros</strong> de outras pessoas, e use uma máscara cirúrgica ou de tecido. Se não estiver se sentindo bem, sente-se.",
+      "intro2": "Segure o aparelho a <strong>30-60 cm</strong> da boca e <strong>não o cubra</strong>. Não tussa com muita força.",
+      "text": "Toque no botão de gravar e <strong>tussa 3 vezes</strong> em direção à parte inferior do telefone. <strong>Respire fundo</strong> entre uma tosse e outra. Depois, toque no botão de parar.",
+      "record": "Gravar",
+      "stop": "Parar",
+      "demoNote": "Isto é uma demonstração. Sua gravação nunca sai deste aparelho. Ela não é analisada nem salva."
+    },
+    "retryButton": "Tentar novamente",
+    "releaseButtonStart": "Solte para começar a gravar",
+    "releaseButtonStop": "Solte para parar a gravação"
+  },
+  "recordingsRecord": {
+    "next": "Continuar",
+    "textCount": "Toque em Continuar para ver o resultado de exemplo."
+  },
+  "predictionResult": {
+    "result": "Demonstração: resultado de exemplo",
+    "likelyNegative": "Provavelmente negativo",
+    "likelyPositive": "Provavelmente positivo",
+    "sampleNote": "<strong>Isto é uma demonstração, não um exame médico.</strong> Sua tosse não foi analisada. Este é apenas o resultado de exemplo escolhido no início da demonstração.",
+    "advice": "Se não estiver se sentindo bem, procure um médico ou outro profissional de saúde.",
+    "returnHome": "Voltar ao início"
+  },
+  "footerReportProblems": {
+    "message": "Algo errado? Relate um problema"
+  }
+}

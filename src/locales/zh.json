@@ -1,0 +1,53 @@
+{
+  "main": {
+    "title": "咳嗽检查演示",
+    "demoNote": "<strong>这是一个演示。</strong>它展示了一款咳嗽检查应用可能是什么样的。您的咳嗽录音不会被分析、保存或发送。示例结果由您在下方选择。这不是医学检测。",
+    "selectYourLanguage": "语言",
+    "aboutUsTitle": "关于 Virufy",
+    "virufyInfo": "<strong>Virufy</strong> 是一家<strong>美国 501(c)(3) 非营利组织</strong>，研究人工智能利用咳嗽声辅助筛查呼吸系统疾病的可能性。我们与 <strong>50 家机构</strong>合作，包括 Amazon Web Services、斯坦福大学 COVID-19 Response Innovation Lab 和 One Young World。共有 <strong>250 名志愿者和工作人员</strong>参与我们的工作。斯坦福大学、麻省理工学院和哈佛大学的教授及校友也支持我们的工作。",
+    "privacyPolicy": "隐私政策",
+    "createdBy": "制作方",
+    "loading": "正在加载...",
+    "notFound": "找不到页面",
+    "back": "返回",
+    "close": "关闭",
+    "addToHomeScreen": "添加到主屏幕"
+  },
+  "helpVirufy": {
+    "installApp": "安装为应用",
+    "nextButton": "开始演示"
+  },
+  "setResult": {
+    "selectResult": "选择最后要显示的示例结果"
+  },
+  "recordingsIntroduction": {
+    "recordCough": {
+      "header": "录制您的咳嗽声",
+      "title": "操作说明",
+      "intro1": "请找一个<strong>安静的地方</strong>，与他人保持至少 <strong>6 米</strong>的距离，并佩戴布口罩或医用外科口罩。如果感觉不适，请坐下。",
+      "intro2": "将设备放在距离嘴部 <strong>30-60 厘米</strong>处，<strong>不要遮挡设备</strong>。不要过于用力咳嗽。",
+      "text": "点按录音按钮，对着手机底部<strong>咳嗽 3 次</strong>，每两次咳嗽之间<strong>深呼吸</strong>一次。完成后点按停止按钮。",
+      "record": "录音",
+      "stop": "停止",
+      "demoNote": "这是一个演示。您的录音不会离开本设备，也不会被分析或保存。"
+    },
+    "retryButton": "重试",
+    "releaseButtonStart": "松开即可开始录音",
+    "releaseButtonStop": "松开即可停止录音"
+  },
+  "recordingsRecord": {
+    "next": "继续",
+    "textCount": "点按“继续”查看示例结果。"
+  },
+  "predictionResult": {
+    "result": "演示：示例结果",
+    "likelyNegative": "可能为阴性",
+    "likelyPositive": "可能为阳性",
+    "sampleNote": "<strong>这是演示，不是医学检测。</strong>您的咳嗽声没有经过分析。这只是演示开始时选定的示例结果。",
+    "advice": "如果您感到不适，请咨询医生或其他医疗专业人员。",
+    "returnHome": "返回首页"
+  },
+  "footerReportProblems": {
+    "message": "遇到问题？请告诉我们"
+  }
+}

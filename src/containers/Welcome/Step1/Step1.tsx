@@ -19,7 +19,7 @@ import { updateAction } from 'utils/wizard';
 import useHeaderContext from 'hooks/useHeaderContext';
 
 // Data
-import { languageData } from 'data/lang';
+import { languageData, toSupportedLanguage } from 'data/lang';
 
 // Hooks
 import useWindowSize from 'hooks/useWindowSize';
@@ -132,7 +132,7 @@ const Step1 = (p: Wizard.StepProps) => {
         <Controller
           control={control}
           name="language"
-          defaultValue={i18n.language.split('-')[0] || languageData[0].code}
+          defaultValue={toSupportedLanguage(i18n.language)}
           render={({ onChange, value }) => (
             <Dropdown
               onChange={e => onChange(e.currentTarget.value)}

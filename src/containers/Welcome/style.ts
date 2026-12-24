@@ -45,7 +45,7 @@ export const ArrowRightSVG = styled(ArrowRight)`
 `;
 
 export const WelcomeLogoText = styled.div`
-  font-family: 'Source Sans Pro'; /* It could be removed if default on body changes */
+  font-family: 'Source Sans Pro', sans-serif; /* It could be removed if default on body changes */
   font-size: 0.75rem;
   line-height: 0.75;
   text-align: center;
@@ -73,7 +73,7 @@ export const WelcomeHeaderContainer = styled.div`
 `;
 
 export const WelcomeTitle = styled.h1<WelcomeTitleProps>`
-  font-family: "Open Sans";
+  font-family: 'Open Sans', sans-serif;
   font-size: ${({ fontSize }) => (fontSize ? `${fontSize}px` : '1.5rem')};
   margin-left: auto;
   margin-right: auto;
@@ -104,10 +104,6 @@ export const WelcomeContent = styled.div<{ maxWidth?: number; mt?: number; mb?: 
   height: 100%;
   ${({ maxWidth }) => maxWidth !== undefined && css`max-width: ${maxWidth}px;`}
 
-  @media screen and (${props => props.theme.breakpoints.mobile}){
-    padding: 0 15px;
-  }
-
   @media screen and (${props => props.theme.breakpoints.tablet}){
     text-align: center;
     margin: ${({ mt = 30 }) => mt}px auto ${({ mb = 30 }) => mb}px;
@@ -118,7 +114,7 @@ export const WelcomeItemList = styled.ul`
   color: ${props => props.theme.colors.mineShaft};
   display: flex;
   flex-direction: column;
-  font-family: "Source Sans Pro";
+  font-family: 'Source Sans Pro', sans-serif;
   font-size: 0.875rem; 
   font-weight: 400;
   line-height: 1.25rem;
@@ -162,7 +158,7 @@ export const WelcomeItemListItem = styled.li`
 
 export const WelcomeSubtitle = styled.h2<WelcomeSubtitleProps>`
   color: ${({ theme, fontColor }) => (fontColor || theme.colors.mineShaft)};
-  font-family: "Source Sans Pro";
+  font-family: 'Source Sans Pro', sans-serif;
   ${({ fontSize = 14 }) => css`font-size: ${fontSize}px;`}
   ${({ lineHeight }) => lineHeight && css`line-height: ${lineHeight}px;`}
   margin-bottom: ${({ mb }) => `${mb}px`};
@@ -193,7 +189,7 @@ export const WelcomeSubtitle = styled.h2<WelcomeSubtitleProps>`
 
 export const WelcomeSubtitleBold = styled.h2<WelcomeSubtitleProps>`
   color: ${({ theme, fontColor }) => (fontColor || theme.colors.mineShaft)};
-  font-family: "Biko";
+  font-family: 'Biko', sans-serif;
   ${({ fontSize = 14 }) => css`font-size: ${fontSize}px;`}
   ${({ lineHeight }) => lineHeight && css`line-height: ${lineHeight}px;`}
   margin-bottom: ${({ mb }) => `${mb}px`};
@@ -268,13 +264,14 @@ export const CoupleAboutUs = styled(CoupleAboutUsSVG)`
 `;
 
 export const WelcomeNote = styled.span<WelcomeNoteProps>`
-  font-family: "Source Sans Pro";
-  font-size: 12px;
-  line-height: 1.42;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.darkBlack};
   font-weight: ${({ isBold }) => (isBold ? 700 : 400)};
   max-width: 100%;
   margin: 7px 20px 0;
-  text-align:left;
+  text-align: start;
 
   @media screen and (${props => props.theme.breakpoints.tablet}){
     max-width: 470px;
@@ -301,7 +298,7 @@ export const WelcomeInput = styled.input`
   color: ${({ theme }) => theme.colors.mineShaft};
   border-radius: 15px;
   width: calc(100% - 40px);
-  font-family: 'Source Sans Pro';
+  font-family: 'Source Sans Pro', sans-serif;
   line-height: 24px;
   padding: 12px 15px;
   margin: 0 20px;
@@ -362,7 +359,7 @@ export const BulletIndicator = styled.p`
 `;
 
 export const IntroductionText = styled.div`
-  font-family: "Source Sans Pro";
+  font-family: 'Source Sans Pro', sans-serif;
   font-size: 14px;
   line-height: 20px;
   color: ${({ theme }) => theme.colors.mineShaft};
@@ -391,7 +388,7 @@ export const SupportersTitle = styled.div`
   margin-top: 20px;
 
   color: ${props => props.theme.colors.darkBlack};
-  font-family: "Open Sans";
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.875rem;
   line-height: 1.6;
   font-weight: 700;
@@ -406,26 +403,26 @@ export const SupportersLogos = styled.div`
 
 export const HeaderImageContainer = styled.div`
   position: relative;
-  min-width: 375px;
-  height: 325px;
-  margin-bottom: 30px;
+  height: 220px;
+  margin-bottom: 24px;
   overflow: visible;
 
 @media screen and (${props => props.theme.breakpoints.tablet}){
   max-width: 768px;
-  height: 488px;
+  height: 360px;
 }
 `;
 export const HeaderImage = styled.img`
   width: 100%;
   height: 100%;
+  display: block;
 `;
 
 export const LogoWhiteBG = styled(LogoSplash)`
-  width: 134px;
-  height: 177px;
+  width: 112px;
+  height: 148px;
   position: absolute;
-  top: 26%;
+  top: 16%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
@@ -437,21 +434,21 @@ export const LogoWhiteBG = styled(LogoSplash)`
   }
 
   @media screen and (${props => props.theme.breakpoints.tablet}){
-    width: 212px;
-    height: 280px;
+    width: 182px;
+    height: 240px;
   }
 `;
 
 export const BoldBlackText = styled.h2`
-  font-family: 'Biko';
-  font-size: 14px;
-  line-height: 20px;
+  font-family: 'Biko', sans-serif;
+  font-size: 18px;
+  line-height: 1.3;
   color: ${({ theme }) => theme.colors.mineShaft}; 
-  text-align: left;
+  text-align: start;
   font-weight: 700;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 40px;
+  margin-top: 28px;
   margin-bottom: 16px;
   white-space: pre-wrap;
 
@@ -467,29 +464,71 @@ export const BoldBlackText = styled.h2`
   }
 `;
 
-export const BoldBlackTextPrivacy = styled.h2`
-  font-family: 'Biko';
-  font-size: 14px;
-  line-height: 20px;
+export const BoldBlackTextPrivacy = styled.p`
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
   color: ${({ theme }) => theme.colors.mineShaft}; 
   text-align: center;
   font-weight: 700;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 40px;
-  margin-bottom: -10px;
+  margin-top: 16px;
+  margin-bottom: 0;
   white-space: pre-wrap;
 
-  max-width: 190px;
+  max-width: 100%;
   width: 100%;
-  a {
-    text-decoration: none;
-  }
-  strong {
-    text-decoration: underline;
-  }
 
   @media screen and (${props => props.theme.breakpoints.tablet}){
     max-width: 470px;
+  }
+`;
+
+export const DemoTitle = styled.h1`
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.darkBlack};
+  margin: 0 20px 20px;
+`;
+
+export const DemoNote = styled.p`
+  max-width: 470px;
+  margin: 28px 20px 0;
+  padding: 16px;
+  border-radius: 15px;
+  background-color: ${({ theme }) => theme.colors.purple_10};
+  color: ${({ theme }) => theme.colors.darkBlack};
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  text-align: start;
+
+  @media screen and (${props => props.theme.breakpoints.tablet}){
+    margin: 28px auto 0;
+  }
+`;
+
+export const About = styled.details`
+  max-width: 470px;
+  margin: 0 20px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.darkBlack};
+  text-align: start;
+
+  summary {
+    padding: 10px 0;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media screen and (${props => props.theme.breakpoints.tablet}){
+    width: 470px;
+    margin: 0 auto;
   }
 `;

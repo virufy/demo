@@ -6,12 +6,12 @@ export const FooterContainer = styled.div`
   justify-content: center;
   align-items: center;
   text-decoration-line: underline;
-  color: ${props => props.theme.colors.purple} !important;
-  font-family: Source Sans Pro;
+  color: ${props => props.theme.colors.darkPurple} !important;
+  font-family: 'Source Sans Pro', sans-serif;
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 1.4;
   cursor: pointer;
 
   margin-bottom: 43px;
@@ -24,5 +24,5 @@ export const FooterContainer = styled.div`
 export const DownloadSVG = styled(Download)`
     width: 15px;
     height: 15px;
-    margin-right:10px;
+    margin-inline-end: 10px;
 `;

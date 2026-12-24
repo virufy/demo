@@ -105,6 +105,7 @@ const MicRecorder = ({
     const { detail } = e;
     const { recording } = detail;
     const blob = await fetch(recording.blobUrl).then(r => r.blob());
+    URL.revokeObjectURL(recording.blobUrl);
     const fileName = `Filename.${baseConfig.manualEncoderId}`;
 
     const file = FileHelper.blobToFile(blob, fileName);
@@ -126,8 +127,18 @@ const MicRecorder = ({
         echoCancellation: recordingService.current.config.enableEchoCancellation,
       },
     };
+    // This stream only checks microphone permission. It stays open while the recorder is on screen, so browsers
+    // do not ask again, and is closed when the visitor leaves the page.
+    let unmounted = false;
+    let permissionStream: MediaStream | undefined;
+    const closePermissionStream = () => permissionStream?.getTracks().forEach(track => track.stop());
     navigator.mediaDevices.getUserMedia(userMediaConstraints)
-      .then(() => {
+      .then(stream => {
+        permissionStream = stream;
+        if (unmounted) {
+          closePermissionStream();
+          return;
+        }
         setMicAllowed(true);
       })
       .catch(() => {
@@ -141,8 +152,11 @@ const MicRecorder = ({
     }
 
     return () => {
+      unmounted = true;
+      closePermissionStream();
       if (recordingService.current) {
         recordingService.current.cleanup();
+        recordingService.current.stopRecording(); // no effect unless a recording is still running
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -240,6 +254,8 @@ const MicRecorder = ({
       <MicButtonsContainer>
         <MicButtonWithText>
           <MicRecorderButton
+            type="button"
+            aria-label={t('recordingsIntroduction:recordCough.record')}
             disabled={!micAllowed || recordingInProgress}
             onClick={handleStartRecording}
             onMouseDown={handleStartLongPress}
@@ -250,13 +266,15 @@ const MicRecorder = ({
           >
             <MicRecorderStartImage
               src={StartSVG}
-              alt="Start"
+              alt=""
             />
           </MicRecorderButton>
-          <MicNote>{t('recordingsIntroduction:recordCough.record')}</MicNote>
+          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.record')}</MicNote>
         </MicButtonWithText>
         <MicButtonWithText>
           <MicRecorderButton
+            type="button"
+            aria-label={t('recordingsIntroduction:recordCough.stop')}
             disabled={!micAllowed || !recordingInProgress}
             onClick={handleStopRecording}
             onMouseDown={handleStartLongPress}
@@ -267,10 +285,10 @@ const MicRecorder = ({
           >
             <MicRecorderStopImage
               src={StopSVG}
-              alt="Stop"
+              alt=""
             />
           </MicRecorderButton>
-          <MicNote>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
+          <MicNote aria-hidden>{t('recordingsIntroduction:recordCough.stop')}</MicNote>
         </MicButtonWithText>
       </MicButtonsContainer>
     </MicRecorderContainer>

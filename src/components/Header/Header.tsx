@@ -74,34 +74,33 @@ const Header = () => {
     title, subtitle, type, doGoBack,
   } = useContext(HeaderContext);
   const location = useLocation();
-  const { i18n } = useTranslation();
-  const isArabic = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   if (location.pathname === '/welcome' || location.pathname === '/welcome/step-2') return null;
 
   return (
     <HeaderContainer backgroundType={type}>
-      {(doGoBack && title && !subtitle) && <ArrowLefContainer onClick={doGoBack}><CloseLeft /></ArrowLefContainer>}
-      {(doGoBack && subtitle) && <ArrowLefContainer onClick={doGoBack}><ArrowLeft /></ArrowLefContainer>}
+      {(doGoBack && title && !subtitle) && <ArrowLefContainer type="button" aria-label={t('main:back')} onClick={doGoBack}><CloseLeft /></ArrowLefContainer>}
+      {(doGoBack && subtitle) && <ArrowLefContainer type="button" aria-label={t('main:back')} onClick={doGoBack}><ArrowLeft /></ArrowLefContainer>}
       <TitleContainer>
         {(type !== 'noShape' && title && subtitle) && (
           <>
-            <Title dir={isArabic ? 'rtl' : undefined}>{title}</Title>
-            <Subtitle dir={isArabic ? 'rtl' : undefined} pb={30} colorType={type}>{subtitle}</Subtitle>
+            <Title>{title}</Title>
+            <Subtitle pb={30} colorType={type}>{subtitle}</Subtitle>
           </>
         )}
         {(type === 'shapeDown' && !title) && (
           <>
-            <Subtitle dir={isArabic ? 'rtl' : undefined} colorType={type}>{subtitle}</Subtitle>
+            <Subtitle colorType={type}>{subtitle}</Subtitle>
           </>
         )}
         {(type === 'shapeUp' && !title) && (
           <>
-            <Subtitle dir={isArabic ? 'rtl' : undefined} colorType={type} pb={30} mt={20}>{subtitle}</Subtitle>
+            <Subtitle colorType={type} pb={30} mt={20}>{subtitle}</Subtitle>
           </>
         )}
         {(type !== 'noShape' && title && !subtitle) && (
-          <Title dir={isArabic ? 'rtl' : undefined} pb={40}>{title}</Title>
+          <Title pb={40}>{title}</Title>
         )}
       </TitleContainer>
     </HeaderContainer>

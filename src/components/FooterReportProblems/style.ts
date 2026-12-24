@@ -14,12 +14,12 @@ export const FooterContainer = styled.div`
   }
 
   > a {
-    font-family: Source Sans Pro;
+    font-family: 'Source Sans Pro', sans-serif;
     font-style: normal;
     font-weight: 600;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 18px;
+    line-height: 1.4;
 
-    color: ${props => props.theme.colors.purple} !important;
+    color: ${props => props.theme.colors.darkPurple} !important;
   }
 `;

@@ -1,100 +1,53 @@
 {
   "main": {
-    "title": "COVID-19 咳の検出",
-    "note": "<strong>ご注意:</strong> このフォームはデータ収集のみを目的としており、COVID-19の感染状況を予測したり、病気・障害・その他の健康状態を診断したりするものではありません。Virufyは研究を目的としており、皆さまからご提供いただいた情報はその研究にのみ使用されます。Virufyは医師の代わりにはなれません。健康に関する相談や診断は、必ずご自身の医師にお尋ねください。",
+    "title": "咳チェックのデモ",
+    "demoNote": "<strong>これはデモです。</strong>咳をチェックするアプリのイメージをご覧いただけます。録音した咳の音声が分析、保存、送信されることはありません。サンプル結果は下で選べます。これは医学的な検査ではありません。",
     "selectYourLanguage": "言語",
-    "nextButton": "次のページ",
-    "createdBy": "作成者",
-    "provideAccessCode": "アクセスコード",
-    "enterAccessCode": "アクセスコードの入力",
-    "aboutUsTitle": "会社概要",
-    "privacyPolicy": "続行することで、<strong>当社のプライバシーポリシー</strong>に同意したものとみなされます。",
-    "virufyInfo": "<strong>Virufy</strong> は、Amazon Web Services、スタンフォード大学 COVID-19 Response Innovation ラボ、One Young World などを含む <strong>50 のパートナー団体</strong>と協力し、<strong>250名のボランティア・スタッフ</strong>によって運営されている、<strong>501(c)(3) 非営利団体</strong>です。私たちは、録音された咳の音声を AI で解析し、<strong>結核、慢性閉塞性肺疾患、COVID-19、インフルエンザなどの疾患リスクを判定する</strong>スマートフォンアプリを開発しました。Virufy は、スタンフォード大学、MIT、ハーバード大学の教授や卒業生の支援を受けています。<br /><br />世界中の人々から咳の録音データを収集することで、Virufy はそれぞれの病気特有の音声パターンを認識する AI アルゴリズムの精度を向上させています。<br /><br /><strong>ご注意:</strong> このフォームはデータ収集のみを目的としており、COVID-19の感染状況を予測したり、病気・障害・その他の健康状態を診断したりするものではありません。Virufyは研究を目的としており、皆さまからご提供いただいた情報はその研究にのみ使用されます。Virufyは医師の代わりにはなれません。健康に関する相談や診断は、必ずご自身の医師にお尋ねください。"
+    "aboutUsTitle": "Virufyについて",
+    "virufyInfo": "<strong>Virufy</strong>は、咳の音から呼吸器疾患のスクリーニングを支援するためにAIをどう活用できるかを研究している<strong>米国の非営利団体（501(c)(3)）</strong>です。Amazon Web Services、スタンフォード大学のCOVID-19 Response Innovation Lab、One Young Worldなど<strong>50の団体</strong>と協力し、<strong>250名のボランティアとスタッフ</strong>が活動を支えています。スタンフォード大学、MIT、ハーバード大学の教授や卒業生からも支援を受けています。",
+    "privacyPolicy": "プライバシーポリシー",
+    "createdBy": "制作元",
+    "loading": "読み込み中...",
+    "notFound": "ページが見つかりません",
+    "back": "戻る",
+    "close": "閉じる",
+    "addToHomeScreen": "ホーム画面に追加"
   },
   "helpVirufy": {
-    "aboutParagraph": "<0><strong>Virufy</strong> は、Amazon Web Services、スタンフォード大学 COVID-19 Response Innovation ラボ、One Young World などを含む <strong>50 のパートナー団体</strong>と協力し、<strong>250名のボランティア・スタッフ</strong>によって運営されている、<strong>501(c)(3) 非営利団体</strong>です。私たちは、録音された咳の音声を AI で解析し、<strong>結核、慢性閉塞性肺疾患、COVID-19、インフルエンザなどの疾患リスクを判定する</strong>スマートフォンアプリを開発しました。Virufy は、スタンフォード大学、MIT、ハーバード大学の教授や卒業生の支援を受けています。</0> <1>世界中の人々から咳の録音データを収集することで、Virufy はそれぞれの病気特有の音声パターンを認識する AI アルゴリズムの精度を向上させています。</1>",
-    "nextButton": "同意する",
-    "installApp": "アプリとしてインストールする"
+    "installApp": "アプリとしてインストール",
+    "nextButton": "デモを始める"
   },
-  "beforeStart": {
-    "title": "最後に、始める前に...",
-    "subtitle": "<strong>安全性を確保するために、次のことをお勧めします：</strong>。",
-    "advise_list": [
-        "ご自身の機器を使用し、必要に応じてマスクを着用してください。",
-        "咳や話し声を録音した後は、デバイスとその周辺の表面を消毒してください。",
-        "咳のリスクを高める基礎疾患をお持ちの方は、参加する前に医療従事者に確認してください。",
-        "症状が悪化していると感じた場合は、お近くの医療機関にご相談ください。"
-    ],
-    "startButton": "次へ"
+  "setResult": {
+    "selectResult": "最後に表示するサンプル結果を選んでください"
   },
   "recordingsIntroduction": {
     "recordCough": {
-      "header": "咳を記録する",
+      "header": "咳を録音する",
       "title": "手順",
-      "intro1": "他の人から少なくとも20フィート（6m）離れた静かな環境を見つけてください。",
-      "intro2": "不織布マスクまたは布マスクを着用し、端末を顔から両手の長さほど離してください。",
-      "text": "下の録音ボタンを押し、意図的に3回咳をしてください。各咳の間には深呼吸を挟んでください。終了したら停止ボタンをタップしてください。",
+      "intro1": "他の人から<strong>6メートル以上</strong>離れた<strong>静かな場所</strong>で、布マスクまたはサージカルマスクを着用してください。体調がすぐれない場合は、座って行ってください。",
+      "intro2": "端末を口から<strong>30～60センチ</strong>離して持ち、<strong>端末を覆わないでください</strong>。あまり強く咳をしないでください。",
+      "text": "録音ボタンを押し、スマートフォンの下部に向かって<strong>3回咳をしてください</strong>。咳と咳の間には<strong>深呼吸</strong>をしてください。終わったら停止ボタンを押してください。",
       "record": "録音",
-      "stop": "停止"
+      "stop": "停止",
+      "demoNote": "これはデモです。録音した音声がこの端末から外部に送信されることはなく、分析も保存もされません。"
     },
-    "next": "次へ",
-    "retryButton": "リトライ",
-    "releaseButtonStart": "離すと録音開始",
-    "releaseButtonStop": "手を離すと録音が止まります",
-    "shortRecording": "少なくとも2秒間録音する"
+    "retryButton": "もう一度試す",
+    "releaseButtonStart": "指を離すと録音が始まります",
+    "releaseButtonStop": "指を離すと録音が止まります"
   },
   "recordingsRecord": {
-    "recordCough": {
-      "header": "咳を録音する"
-    },
     "next": "続ける",
-    "delete": "削除",
-    "textCount": "「続ける」を押して次に進んでください。",
-    "upload": "自分のファイルをアップロードする"
+    "textCount": "「続ける」を押すと、サンプル結果が表示されます。"
   },
-  "recordingsRecordManual": {
-    "header": "ファイルのアップロード",
-    "addFile": "自分のファイルを追加する",
-    "constraint": "5MBまで追加可能",
-    "next": "完了",
-    "micError": "マイクにアクセスできない場合 音声ファイル（.wav/.wave/.mp3/.ogg）のアップロード",
-    "micErrorDescription": "ここに音声ファイルをアップロードしてください。",
-    "fileDurationTooShort": "3秒以上のファイルをアップロードしてください。",
-    "fileSizeTooBig": "5MB以下のファイルをアップロードしてください。",
-    "fileRequired": "ファイルをアップロードしてください",
-    "uploadFile": "ファイルをアップロードする"
-  },
-
   "predictionResult": {
-    "processingTitle": "診断中...",
-    "note": "注意：",
-    "result": "結果",
-    "screeningResultsTitle": "すべての疾患のスクリーニング結果",
-    "returnHome": "ホームに戻る",
-    "statusDetected": "検出",
-    "statusNotDetected": "未検出",
-    "statusInconclusive": "判定保留",
-    "riskHigh": "高\nリスク",
-    "riskLow": "低\nリスク",
-    "riskUnknown": "不明\nリスク",
-    "cardTitle": "{{disease}}\n{{status}}",
-    "analysisSummary": "咳音声の解析結果、{{disease}}の可能性は{{percent}}%です。症状を観察し、持続または悪化する場合は医療機関に相談してください。",
-    "disclaimerText": "このアプリは{{disease}}の状態を予測したり、病気、障害、その他の健康状態を診断したりしません。Virufyは研究を行っており、提供いただいた情報は研究目的にのみ使用されます。Virufyは医師の代わりにはなれません。医療に関する判断や対応については医療従事者にご相談ください。",
-    "resultModal": "<strong>重要なお知らせ:</strong> このアプリは{{disease}}の状態を予測したり、病気、障害、その他の健康状態を診断したりしません。Virufyは研究を行っており、提供いただいた情報は研究目的にのみ使用されます。Virufyは医師の代わりにはなれません。医療に関する判断や対応については医療従事者にご相談ください。",
-    "resultNotDetected": "{{disease}}: 検出されませんでした",
-    "resultNotDetectedText": "あなたの音声には{{disease}}の兆候は見られませんでした。引き続き、医療専門家や各国の保健当局の助言に基づいて、<strong>適切な対策を行ってください。</strong>アプリでのチェックは毎日行うことをおすすめします。",
-    "resultNotAnalyze": "咳を解析できません（エラー）",
-    "resultModalDummy": "<strong>重要なお知らせ:</strong> このアプリは、COVID-19の感染有無を予測したり、病気・障害・その他の健康状態を診断したりするものではありません。Virufyは研究を目的としており、ご提供いただいた情報は研究のみに使用されます。Virufyは医師の代わりにはなれません。健康に関する判断や対応については、必ずご自身の医師にご相談ください。",
-    "resultNotAnalyzeText": "アルゴリズムが{{disease}}の兆候を判定できませんでした。<strong>別の咳を録音して送信してください。</strong>",
-    "resultDetectedDummy": "{{disease}}: 陽性 <br/>(ダミーの例)",
-    "resultDetectedText": "あなたの音声には{{disease}}の兆候が見られます。<strong>医療機関に相談</strong>のうえ、必要な予防措置を取ってください。",
-    "testForCovid": "COVID-19のテスト",
-    "resultDetected": "{{disease}}: 検出されました",
-    "nextButton": "別の咳を提出する",
-    "submitError": "エラーが発生しました。もう一度お試しください。",
-    "nextSteps": "次のステップ"
+    "result": "デモ：サンプル結果",
+    "likelyNegative": "おそらく陰性",
+    "likelyPositive": "おそらく陽性",
+    "sampleNote": "<strong>これはデモであり、医学的な検査ではありません。</strong>咳の音声は分析されていません。この結果は、デモの開始時に選ばれたサンプルにすぎません。",
+    "advice": "体調がすぐれない場合は、医師などの医療従事者にご相談ください。",
+    "returnHome": "最初に戻る"
   },
   "footerReportProblems": {
-    "message": "何か問題がありますか？エラーを報告する"
+    "message": "問題がありましたか？報告する"
   }
 }

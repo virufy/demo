@@ -8,19 +8,20 @@ export interface StyledButtonProps {
 }
 
 export const StyledButton = styled.button<StyledButtonProps>`
-  height: 52px;
+  min-height: 56px;
+  padding: 12px 16px;
   border-radius: 15px; 
-  font-family: 'Source Sans Pro'; /* It could be removed if default on body changes */
+  font-family: 'Source Sans Pro', sans-serif; /* It could be removed if default on body changes */
   font-weight: bold;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 20px;
+  line-height: 1.3;
   width: 100%;
 
   ${({ dark, disabled }) => {
-    const color = disabled ? colors.purple_50 : colors.purple;
+    const color = disabled ? colors.darkGray : colors.darkPurple;
     return dark ? `
-    background-color: ${color};
-    color: ${colors.white};
+    background-color: ${disabled ? colors.disabledGray : color};
+    color: ${disabled ? color : colors.white};
     border: none;
   ` : `
     background-color: ${colors.white};

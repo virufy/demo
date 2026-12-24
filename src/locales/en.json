@@ -1,115 +1,53 @@
 {
   "main": {
-    "title": "Respiratory Cough Detection",
-    "note": "<strong>Please note:</strong> This form is for data collection only. It will not predict your disease status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsibility to seek medical advice from your doctor.",
+    "title": "Cough check demo",
+    "demoNote": "<strong>This is a demo.</strong> It shows how a cough check app could look. Your cough recording is not analyzed, saved or sent. You choose the sample result below. This is not a medical test.",
     "selectYourLanguage": "Language",
-    "nextButton": "Next",
-    "createdBy": "Created By",
-    "provideAccessCode": "Access code",
-    "enterAccessCode": "Enter access  code",
-    "aboutUsTitle": "About Us",
-    "privacyPolicy": "By proceeding you accept the terms of our <strong>Privacy Policy</strong>",
-    "virufyInfo": "<strong>Virufy</strong> partners with <strong>50 organizations</strong> including Amazon Web Services, Stanford University’s COVID-19 Response Innovation Lab, and One Young World, and is powered by <strong>250 volunteers and staff</strong> as a <strong>501(c)(3) nonprofit organization</strong>. We developed a smartphone app that leverages AI to analyze recorded cough audio and <strong>evaluate the risk of diseases such as COVID-19, RSV, asthma (including pediatric asthma), and influenza</strong>. Virufy is supported by professors and alumni from Stanford, MIT, and Harvard.<br /><br />By collecting cough recordings from people around the world, Virufy continually improves its AI algorithm to recognize the unique acoustic patterns of each disease.<br /><br /><strong>Please note:</strong> This form is for data collection only. It will not predict your disease status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsibility to seek medical advice from your doctor."
+    "aboutUsTitle": "About Virufy",
+    "virufyInfo": "<strong>Virufy</strong> is a <strong>501(c)(3) nonprofit organization</strong> researching how AI could help screen for respiratory illness from the sound of a cough. We work with <strong>50 organizations</strong>, including Amazon Web Services, Stanford University’s COVID-19 Response Innovation Lab and One Young World, and are powered by <strong>250 volunteers and staff</strong>. Professors and alumni of Stanford, MIT and Harvard support our work.",
+    "privacyPolicy": "Privacy Policy",
+    "createdBy": "Created by",
+    "loading": "Loading...",
+    "notFound": "Page not found",
+    "back": "Back",
+    "close": "Close",
+    "addToHomeScreen": "Add to Home Screen"
   },
   "helpVirufy": {
-    "aboutParagraph": "<0><strong>Virufy</strong> is a robust <strong>501(c)(3) nonprofit</strong> company with <strong>250 volunteers/staff</strong> and <strong>50 partner organizations</strong> including Amazon Web Services, Stanford COVID-19 Response Innovation Lab, and One Young World. We've developed a smartphone app which leverages AI to analyze the signature of recorded coughs to <strong>determine their similarity with COVID positive cough data</strong>. Virufy is supported by faculty and alumni from UW, Stanford, UC Berkeley, MIT, Harvard, and CMU.</0> <1>By collecting <strong>coughs recordings</strong> from people around the world, Virufy is improving the robustness of its AI algorithm in recognizing COVID’s unique sound pattern.</1><2><strong>You have the power</strong> to help benefit millions of people across the globe by <strong>contributing your cough</strong> in our study.</2>",
     "installApp": "Install as an app",
-    "nextButton": "Consent"
+    "nextButton": "Start demo"
   },
-  "beforeStart": {
-    "title": "Lastly, before we start...",
-    "subtitle": "<strong>To ensure safety, we advise you to:</strong>",
-    "advise_list": [
-      "Please use your own device and wear a mask when appropriate.",
-      "Disinfect your device and any affected or nearby surfaces after recording your cough/speech.",
-      "If you have an underlying condition that increases your risk from coughing, please check with your health care provider before participating.",
-      "If you feel your symptoms are getting worse, please contact your local medical response."
-    ],
-    "startButton": "Start"
+  "setResult": {
+    "selectResult": "Choose the sample result to show at the end"
   },
   "recordingsIntroduction": {
     "recordCough": {
       "header": "Record your cough",
       "title": "Instructions",
-      "intro1": "Find a <strong>quiet environment</strong> at least <strong>20 ft (6m)</strong> away from others and wear a cloth or surgical mask. If you are feeling ill, please sit down.",
-      "intro2": "Hold your device <strong>1-2 ft (30-60 cm)</strong> away from your mouth and <strong>do not obstruct</strong> or cover your device with plastic. Do not cough violently or too forcefully.",
-      "text": "Tap the record button and <strong>cough intentionally</strong> into the bottom of your phone <strong>3 times</strong> with a <strong>deep breath</strong> between each cough. When you are done, tap the stop button. ",
+      "intro1": "Find a <strong>quiet place</strong> at least <strong>20 ft (6 m)</strong> away from others and wear a cloth or surgical mask. If you feel ill, please sit down.",
+      "intro2": "Hold your device <strong>1-2 ft (30-60 cm)</strong> from your mouth. <strong>Do not cover the device.</strong> Do not cough too hard.",
+      "text": "Tap the record button and <strong>cough 3 times</strong> toward the bottom of your phone, with a <strong>deep breath</strong> between coughs. Then tap the stop button.",
       "record": "Record",
-      "stop": "Stop"
+      "stop": "Stop",
+      "demoNote": "This is a demo. Your recording never leaves this device. It is not analyzed or saved."
     },
-    "next": "Next",
     "retryButton": "Retry",
     "releaseButtonStart": "Release to start recording",
-    "releaseButtonStop": "Release to stop recording",
-    "shortRecording": "Please make a recording of at least 2 seconds"
+    "releaseButtonStop": "Release to stop recording"
   },
   "recordingsRecord": {
-    "recordCough": {
-      "header": "Record your cough"
-    },
     "next": "Continue",
-    "delete": "Delete",
-    "textCount": "Click continue to proceed.",
-    "upload": "Upload your own file"
+    "textCount": "Tap Continue to see the sample result."
   },
-  "recordingsRecordManual": {
-    "header": "Upload a file",
-    "addFile": "Add your file",
-    "constraint": "Add up to 5 MB",
-    "uploadFile" : "Upload File",
-    "next": "Done",
-    "micError": "Can’t access the mic? Upload an audio file.",
-    "micErrorDescription": "Please upload an audio file here.",
-    "fileDurationTooShort": "Please upload a file of at least 3 seconds",
-    "fileSizeTooBig": "Please upload a file of less than 5 MB",
-    "fileRequired": "Please upload a file"
-  },
-
   "predictionResult": {
-    "processingTitle": "Processing...",
-    "note": "Important Note:",
-    "result": "Results",
-    "screeningResultsTitle": "All Disease Screening Results",
-    "returnHome": "Return to Home",
-    "statusDetected": "Detected",
-    "statusNotDetected": "Not Detected",
-    "statusInconclusive": "Inconclusive",
-    "riskHigh": "High\nRisk",
-    "riskLow": "Low\nRisk",
-    "riskUnknown": "Unknown\nRisk",
-    "cardTitle": "{{disease}}\n{{status}}",
-    "analysisSummary": "Based on your cough audio analysis, there is a {{percent}}% likelihood of {{disease}}. Monitor your symptoms and consider seeking medical advice if they persist or worsen.",
-    "disclaimerText": "This app will not predict your {{disease}} status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsibility to seek medical advice from your doctor.",
-    "resultModal": "<strong>Important note:</strong> This app will not predict your {{disease}} status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsibility to seek medical advice from your doctor.",
-    "resultNotDetected": "{{disease}}: NOT DETECTED",
-    "resultNotDetectedText": "Your voice does not seem to have indicators of {{disease}}. Please <strong>continue to take appropriate measures</strong> based on the advice of your healthcare professional or applicable regulatory body and reassess yourself in our app daily.",
-    "resultDetected": "{{disease}}: DETECTED",
-    "resultNotAnalyze": "Unable to Analyze Cough (Error)",
-    "resultModalDummy": "<strong>Important note:</strong> This app will not predict your {{disease}} status or diagnose any disease, disorder, or other health condition. Virufy is conducting research and will use the information you provide for that research only. Virufy will not take place of a doctor and would like to remind you it is your responsiblity to seek medical advice from your doctor.",
-    "resultNotAnalyzeText": "Our algorithm could not determine indicators of {{disease}} from your cough. <strong>Please record and submit another cough.</strong>",
-    "resultDetectedDummy": "{{disease}}: DETECTED <br/>(Dummy Example)",
-    "resultDetectedText": "Your voice has indicators of possible {{disease}}. <strong>Please contact your healthcare professional</strong> and take additional precautions.",
-    "testForCovid": "Test for COVID-19",
-    "nextButton": "Submit another cough",
-    "submitError": "An error occurred. Please try again.",
-    "nextSteps": "Next Steps"
+    "result": "Demo: sample result",
+    "likelyNegative": "Likely negative",
+    "likelyPositive": "Likely positive",
+    "sampleNote": "<strong>This is a demo, not a medical test.</strong> Your cough was not analyzed. This is only the sample result chosen at the start of the demo.",
+    "advice": "If you feel unwell, please talk to a doctor or another health professional.",
+    "returnHome": "Back to start"
   },
   "footerReportProblems": {
-    "message": "Something wrong? Report an error"
-  },
-  
-  "setResult": {
-    "selectDisease": "Select Disease",
-    "adultSection": "Adult",
-    "pediatricSection": "Pediatric",
-    "selectResult": "Select Result",
-    "negative": "Negative",
-    "unknown": "Unknown",
-    "positive": "Positive",
-    "diseaseCovid19": "COVID-19",
-    "diseaseRsv": "RSV",
-    "diseaseAsthma": "Asthma",
-    "diseaseFlu": "Flu",
-    "diseasePediatricAsthma": "Pediatric Asthma"
+    "message": "Something wrong? Report a problem"
   }
 }
