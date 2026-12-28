@@ -134,6 +134,13 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
+### Publishing
+
+A push to `main` publishes virufy.org/demo through `.github/workflows/deploy.yml`. Nothing needs copying anywhere else.\
+To publish again without a new commit: Actions, "Deploy CRA to GitHub Pages", "Run workflow".
+
+In Settings, Pages, the source must be "GitHub Actions". With "Deploy from a branch", GitHub also publishes this README as /demo.
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can’t go back!**
